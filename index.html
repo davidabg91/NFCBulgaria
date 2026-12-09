@@ -1855,7 +1855,7 @@ footer {
     .clients-track {
       display: flex;
       width: max-content;
-      animation: clients-scroll 44s linear infinite;
+      animation: clients-scroll 88s linear infinite;
     }
     .clients-viewport:hover .clients-track { animation-play-state: paused; }
     .client-logo {
@@ -1882,7 +1882,7 @@ footer {
     }
     @keyframes clients-scroll {
       from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }   /* точно едното от двете копия */
+      to   { transform: translateX(-50%); }   /* точно две от четирите еднакви копия */
     }
     /* Уважаваме настройката за намалено движение */
     @media (prefers-reduced-motion: reduce) {
@@ -1893,7 +1893,7 @@ footer {
       .clients-strip { padding: 1.8rem 0 2.6rem; }
       .clients-title { font-size: 1.05rem; margin-bottom: 1.3rem; }
       .client-logo { width: 138px; height: 70px; margin: 0 0.4rem; }
-      .clients-track { animation-duration: 32s; }
+      .clients-track { animation-duration: 64s; }
       /* На телефон лентата минава от край до край на екрана, без избледняване */
       .clients-viewport {
         margin-left: calc(50% - 50vw);
@@ -1980,6 +1980,40 @@ footer {
 .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
 /* Когато героят е центриран (под 1150px), и бутоните са по средата */
 @media (max-width: 1150px) { .hero-btns { justify-content: center; } }
+/* На големи екрани героят заема цялата ширина като менюто (95%), вместо
+   да стои в 1200px колона по средата. Така заглавието започва точно под
+   логото, а езиковите бутони — под бутоните „Вход“/„Поръчай“. */
+@media (min-width: 1300px) {
+  .hero.container,
+  .site-lang.container { max-width: 95%; }
+  .hero.container {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(3rem, 5vw, 8rem);
+    min-height: clamp(640px, 86vh, 920px);
+    padding-top: 7.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .hero-content { max-width: 60rem; }
+  .hero-content h1 { font-size: clamp(3.3rem, 3.7vw, 5.6rem); line-height: 1.06; }
+  .hero-content p { font-size: clamp(1.2rem, 1.1vw, 1.5rem); line-height: 1.65; max-width: 44rem; }
+  .hero-btns { gap: 1.1rem; }
+  .hero-btns .btn-primary { padding: 0.95rem 2.2rem; font-size: clamp(0.9rem, 0.75vw, 1.05rem); }
+  .hero-image-container { min-height: 0; }
+  .hero-card-3d { max-width: clamp(500px, 34vw, 800px); }
+}
+/* Лентата с фирмите — също по цялата ширина като героя и менюто */
+@media (min-width: 1300px) {
+  .clients-strip > .container { max-width: 95%; }
+  .clients-title { font-size: clamp(1.22rem, 1.1vw, 1.5rem); margin-bottom: 2rem; }
+  .clients-viewport {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+  }
+}
+@media (min-width: 1700px) {
+  .client-logo { width: 208px; height: 104px; margin: 0 0.7rem; }
+  .clients-track { animation-duration: 104s; }
+}
 .hero-content h1 { font-size: clamp(2.1rem, 3.6vw, 3.3rem); line-height: 1.12; }
 @media (max-width: 700px) { .hero-content h1 { font-size: 2rem; } }
 .hero-btns .ghost { background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: #fff; box-shadow: none; }
@@ -2181,7 +2215,55 @@ footer {
           <div class="client-logo">
             <img src="assets/clients/stapka-kam-zdrave.webp" alt="Стъпка към здраве" width="172" height="86" loading="lazy" decoding="async">
           </div>
-<!-- второто копие е само за безшевното завъртане, скрито за екранни четци -->
+<!-- още три копия само за безшевното завъртане (лентата е широка на големи екрани), скрити за екранни четци -->
+          <div class="client-logo" aria-hidden="true">
+            <img src="assets/clients/elkabel.webp" alt="" width="172" height="86" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo" aria-hidden="true">
+            <img src="assets/clients/petrol.webp" alt="" width="172" height="86" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo" aria-hidden="true">
+            <img src="assets/clients/nedelya.webp" alt="" width="172" height="86" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo" aria-hidden="true">
+            <img src="assets/clients/ledenika.webp" alt="" width="172" height="86" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo" aria-hidden="true">
+            <img src="assets/clients/dary-travel.webp" alt="" width="172" height="86" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo" aria-hidden="true">
+            <img src="assets/clients/modeva.webp" alt="" width="172" height="86" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo" aria-hidden="true">
+            <img src="assets/clients/tenorri.webp" alt="" width="172" height="86" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo" aria-hidden="true">
+            <img src="assets/clients/stapka-kam-zdrave.webp" alt="" width="172" height="86" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo" aria-hidden="true">
+            <img src="assets/clients/elkabel.webp" alt="" width="172" height="86" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo" aria-hidden="true">
+            <img src="assets/clients/petrol.webp" alt="" width="172" height="86" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo" aria-hidden="true">
+            <img src="assets/clients/nedelya.webp" alt="" width="172" height="86" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo" aria-hidden="true">
+            <img src="assets/clients/ledenika.webp" alt="" width="172" height="86" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo" aria-hidden="true">
+            <img src="assets/clients/dary-travel.webp" alt="" width="172" height="86" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo" aria-hidden="true">
+            <img src="assets/clients/modeva.webp" alt="" width="172" height="86" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo" aria-hidden="true">
+            <img src="assets/clients/tenorri.webp" alt="" width="172" height="86" loading="lazy" decoding="async">
+          </div>
+          <div class="client-logo" aria-hidden="true">
+            <img src="assets/clients/stapka-kam-zdrave.webp" alt="" width="172" height="86" loading="lazy" decoding="async">
+          </div>
           <div class="client-logo" aria-hidden="true">
             <img src="assets/clients/elkabel.webp" alt="" width="172" height="86" loading="lazy" decoding="async">
           </div>
