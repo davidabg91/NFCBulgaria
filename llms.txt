@@ -13,7 +13,10 @@
 
 ## Продукти
 - [Смарт NFC визитка](https://nfcbulgaria.com/#pricing): Дигитална визитка с NTAG чип — vCard, социални мрежи, автоматизации (0.80–1.30 €)
-- [NFC табела за Google отзиви](https://nfcbulgaria.com/#business-signs): Dual-channel PVC табела (NFC + QR), напълно готова (5.00 €)
+- [Дигитален профил към визитката](https://nfcbulgaria.com/digital-cards.html): Безплатен профил и панел — запазване на контакта с едно докосване, Viber/WhatsApp, 4 езика, статистики, получени контакти; добавки: премиум фонове, портфолио, фирмен портал
+- [NFC табели за Google отзиви](https://nfcbulgaria.com/modeli-razmeri.html): Готова PVC табела с NFC + QR за 8 €; стойки с Ваш дизайн във формати A4, A5 и A6
+- [NFC стойки за Airbnb и Booking.com](https://nfcbulgaria.com/airbnb.html): Стойка с дигитален наръчник за гости в Airbnb, Booking.com, къщи за гости и малки хотели — Wi-Fi, настаняване, правила, препоръки, календар на заетостта от Airbnb или Booking.com (199 € всичко включено)
+- [Видео покани](https://nfcbulgaria.com/video-pokani.html): Печатна покана с NFC чип, която отваря видео на телефона — включително WebAR
 - [NFC стикери и тагове](https://nfcbulgaria.com/#stickers): Самозалепващи NTAG215 стикери с 3M основа (0.40–0.80 €)
 - [Базови модели карти](https://nfcbulgaria.com/#basic-models): Черни и бели карти, готови за кодиране; възможен персонален печат
 

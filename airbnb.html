@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NFC стойки за Airbnb и дигитален наръчник за гости — NFC Bulgaria</title>
+  <title>NFC стойки за Airbnb и Booking.com с дигитален наръчник за гости — NFC Bulgaria</title>
   <link rel="icon" type="image/webp" href="assets/favicon.webp">
   <link rel="canonical" href="https://nfcbulgaria.com/airbnb.html">
-  <meta name="description" content="NFC стойки за Airbnb апартаменти с персонален дигитален наръчник за гости: Wi-Fi с едно докосване, настаняване, правила, ресторанти, календар и отзиви. Български и английски. 199 € всичко включено.">
+  <meta name="description" content="NFC стойки за апартаменти в Airbnb и Booking.com с персонален дигитален наръчник за гости: Wi-Fi с едно докосване, настаняване, правила, ресторанти, календар и отзиви. Български и английски. 199 € всичко включено.">
 
-  <meta property="og:title" content="NFC стойки за Airbnb + дигитален наръчник за гости — NFC Bulgaria">
-  <meta property="og:description" content="Гостът докосва стойката с телефона и отваря Вашия наръчник: Wi-Fi, настаняване, правила, препоръки и бърз контакт с Вас. 199 € всичко включено.">
+  <meta property="og:title" content="NFC стойки за Airbnb и Booking.com + дигитален наръчник за гости — NFC Bulgaria">
+  <meta property="og:description" content="За домакини в Airbnb и Booking.com. Гостът докосва стойката с телефона и отваря Вашия наръчник: Wi-Fi, настаняване, правила, препоръки и бърз контакт с Вас. 199 € всичко включено.">
   <meta property="og:image" content="https://nfcbulgaria.com/assets/guides/demo/hero.webp">
   <meta property="og:url" content="https://nfcbulgaria.com/airbnb.html">
   <meta property="og:type" content="website">
@@ -22,13 +22,13 @@
       {
         "@type": "Service",
         "@id": "https://nfcbulgaria.com/airbnb.html#service",
-        "name": "NFC стойки за Airbnb с дигитален наръчник за гости",
+        "name": "NFC стойки за Airbnb и Booking.com с дигитален наръчник за гости",
         "serviceType": "Дигитален наръчник за гости и NFC стойки за краткосрочни наеми",
-        "description": "NFC стойки с Ваш дизайн и персонална страница-наръчник за гостите на Airbnb апартамент: Wi-Fi, настаняване, правила на дома, препоръки, календар на заетостта, контакт с домакина и отзиви. Домакинът сам променя информацията от свой панел.",
+        "description": "NFC стойки с Ваш дизайн и персонална страница-наръчник за гостите на апартамент в Airbnb или Booking.com: Wi-Fi, настаняване, правила на дома, препоръки, календар на заетостта, контакт с домакина и отзиви. Домакинът сам променя информацията от свой панел.",
         "url": "https://nfcbulgaria.com/airbnb.html",
         "image": "https://nfcbulgaria.com/assets/guides/demo/hero.webp",
         "areaServed": { "@type": "Country", "name": "България" },
-        "audience": { "@type": "Audience", "audienceType": "Домакини в Airbnb и Booking, къщи за гости, апартаменти под наем" },
+        "audience": { "@type": "Audience", "audienceType": "Домакини в Airbnb и Booking.com, къщи за гости, апартаменти под наем, малки хотели" },
         "provider": {
           "@type": "LocalBusiness",
           "name": "NFC Bulgaria (ДАВИДА БГ ЕООД)",
@@ -92,8 +92,13 @@
           },
           {
             "@type": "Question",
-            "name": "Подходящо ли е за Booking, къщи за гости и малки хотели?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Да. Наръчникът не зависи от платформата. Календарът на заетостта се свързва с Airbnb, а всичко останало работи за всеки вид настаняване." }
+            "name": "Работят ли стойките за Booking.com?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Да. NFC стойките и дигиталният наръчник работят за апартаменти и къщи в Booking.com точно както за Airbnb. Гостът докосва стойката с телефона и отваря наръчника, а календарът на заетостта се свързва с обявата Ви в Booking.com." }
+          },
+          {
+            "@type": "Question",
+            "name": "Подходящо ли е за Booking.com, къщи за гости и малки хотели?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Да. Стойките и наръчникът работят еднакво за Airbnb, Booking.com, къщи за гости и малки хотели. Календарът на заетостта се свързва с календара на обявата Ви в Airbnb или Booking.com (iCal линк) и се обновява сам." }
           }
         ]
       },
@@ -101,7 +106,7 @@
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Начало", "item": "https://nfcbulgaria.com/" },
-          { "@type": "ListItem", "position": 2, "name": "NFC стойки за Airbnb", "item": "https://nfcbulgaria.com/airbnb.html" }
+          { "@type": "ListItem", "position": 2, "name": "NFC стойки за Airbnb и Booking.com", "item": "https://nfcbulgaria.com/airbnb.html" }
         ]
       }
     ]
@@ -157,7 +162,7 @@
     @media (max-width: 900px) { .ab-hero { grid-template-columns: 1fr; gap: 2.5rem; } }
     .ab-hero h1 {
       font-family: var(--font-heading);
-      font-size: clamp(2.1rem, 4.6vw, 3.3rem);
+      font-size: clamp(2rem, 3.9vw, 2.9rem);
       line-height: 1.08;
       margin-bottom: 1.3rem;
     }
@@ -471,6 +476,15 @@
     }
     .ab-final h2 { font-family: var(--font-heading); font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin-bottom: 1rem; }
     .ab-final p { color: var(--text-muted); max-width: 40rem; margin: 0 auto 2rem; line-height: 1.7; }
+
+    /* ---------- платформи ---------- */
+    .ab-platforms { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-top: 1.6rem; }
+    .ab-platforms .lbl { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-right: .2rem; }
+    .ab-platforms .pf { display: inline-flex; align-items: center; padding: .45rem .95rem; border-radius: 100px; font-weight: 700; font-size: .92rem; line-height: 1; }
+    .ab-platforms .pf-airbnb { background: #ff385c; color: #fff; letter-spacing: -.01em; }
+    .ab-platforms .pf-booking { background: #003580; color: #fff; }
+    .ab-platforms .pf-booking i { font-style: normal; color: #5bbaff; }
+    .ab-platforms .pf-other { border: 1px solid var(--glass-border); color: var(--text); font-weight: 500; }
   </style>
 </head>
 <body>
@@ -498,7 +512,7 @@
             <li><a href="index.html#digital-cards">NFC визитки</a></li>
             <li><a href="digital-cards.html">Дигитални профили</a></li>
             <li><a href="modeli-razmeri.html">Табели за Google отзиви</a></li>
-            <li><a href="airbnb.html" class="is-current">Airbnb наръчник</a></li>
+            <li><a href="airbnb.html" class="is-current">Airbnb и Booking наръчник</a></li>
             <li><a href="video-pokani.html">Видео покани</a></li>
             <li><a href="index.html#stickers">NFC стикери</a></li>
           </ul>
@@ -531,8 +545,8 @@
     <!-- ============================ ГЕРОЙ ============================ -->
     <section class="ab-hero">
       <div>
-        <div class="ab-eyebrow">За домакини в Airbnb и Booking</div>
-        <h1>NFC стойки за Airbnb с <span class="gradient-text">дигитален наръчник</span> за гости</h1>
+        <div class="ab-eyebrow">За домакини в Airbnb и Booking.com</div>
+        <h1>NFC стойки за Airbnb и Booking с <span class="gradient-text">дигитален наръчник</span> за гости</h1>
         <p class="ab-lead">
           Гостът докосва стойката в апартамента с телефона си и пред него се отваря
           Вашият наръчник: <strong>Wi-Fi паролата с копиране с едно докосване</strong>,
@@ -545,6 +559,12 @@
         <div class="ab-cta-row">
           <a href="#zayavka" class="btn-primary" style="text-decoration: none;">Заявете Наръчник</a>
           <a href="guide.html?g=demo" class="ab-btn-ghost" target="_blank" rel="noopener">Вижте примерен наръчник ↗</a>
+        </div>
+        <div class="ab-platforms" aria-label="Подходящо за">
+          <span class="lbl">Работи с</span>
+          <span class="pf pf-airbnb">airbnb</span>
+          <span class="pf pf-booking">Booking<i>.com</i></span>
+          <span class="pf pf-other">къщи за гости и хотели</span>
         </div>
       </div>
       <div class="ab-hero-img">
@@ -565,6 +585,18 @@
     </div>
 
     <!-- ========================== КАК РАБОТИ ========================== -->
+    <!-- ===== Airbnb и Booking.com ===== -->
+    <section class="ab-section" id="booking">
+      <h2>За Airbnb, Booking.com и <span class="gradient-text">всеки имот под наем</span></h2>
+      <p class="ab-sub">Стойката и наръчникът не зависят от платформата, през която е дошъл гостът.</p>
+      <div class="ab-uses">
+        <div class="ab-use"><b>🏠 Домакини в Airbnb</b><span>Календарът на заетостта се взима от обявата Ви, а в наръчника може да има и другите Ви обяви.</span></div>
+        <div class="ab-use"><b>🅱️ Домакини в Booking.com</b><span>Работи по същия начин — свързваме календара от Вашата обява в Booking.com и гостът вижда свободните дати.</span></div>
+        <div class="ab-use"><b>🏨 Къщи за гости и малки хотели</b><span>Една стойка на рецепцията или по една във всяка стая — с Wi-Fi, правила, закуска и препоръки.</span></div>
+        <div class="ab-use"><b>🔁 Ако сте в двете платформи</b><span>Един наръчник за всички гости, независимо откъде са резервирали.</span></div>
+      </div>
+    </section>
+
     <section class="ab-section" id="kak-raboti">
       <h2>Как работи</h2>
       <p class="ab-sub">Три стъпки — от поставянето на стойката до първия спокоен гост.</p>
@@ -617,7 +649,7 @@
         </figure>
         <figure class="ab-shot">
           <button type="button" data-zoom="assets/airbnb/guide-availability.webp" aria-label="Увеличи: Календар"><img src="assets/airbnb/guide-availability.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Наръчник за гости — Календар"></button>
-          <figcaption><b>Календар</b>Заетите дати идват автоматично от Airbnb.</figcaption>
+          <figcaption><b>Календар</b>Заетите дати идват автоматично от Airbnb или Booking.com.</figcaption>
         </figure>
         <figure class="ab-shot">
           <button type="button" data-zoom="assets/airbnb/guide-rules.webp" aria-label="Увеличи: Правила на дома"><img src="assets/airbnb/guide-rules.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Наръчник за гости — Правила на дома"></button>
@@ -657,7 +689,7 @@
         </figure>
         <figure>
           <button type="button" data-zoom="assets/airbnb/panel-reviews.webp" aria-label="Увеличи: Отзиви"><img src="assets/airbnb/panel-reviews.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Отзиви от гостите в панела на домакина (примерни данни)"></button>
-          <figcaption><b>Отзивите на гостите.</b> Средна оценка, нови отзиви и какво да подобрите — преди гостът да пише в Airbnb. <i>(примерни данни)</i></figcaption>
+          <figcaption><b>Отзивите на гостите.</b> Средна оценка, нови отзиви и какво да подобрите — преди гостът да пише в Airbnb или Booking.com. <i>(примерни данни)</i></figcaption>
         </figure>
         <figure>
           <button type="button" data-zoom="assets/airbnb/panel-share.webp" aria-label="Увеличи: Линк и QR"><img src="assets/airbnb/panel-share.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Линк и QR код на наръчника в панела на домакина"></button>
@@ -680,7 +712,7 @@
           <p>
             Сейф за ключове с инструкции, Wi-Fi, телевизор, забележителности с
             разстояния и карта, ресторанти, доставка на храна, закуска с поръчка,
-            календар на заетостта от Airbnb, правила, контакт с домакина и форма
+            календар на заетостта от Airbnb или Booking.com, правила, контакт с домакина и форма
             за отзив. Всяка секция може да се включи или скрие.
           </p>
           <div class="ab-demo-links">
@@ -708,7 +740,7 @@
         <div class="ab-feat"><span class="ic">🗺️</span><div><b>Забележителности</b><span>Места наоколо с разстояние, работно време и линк към картата.</span></div></div>
         <div class="ab-feat"><span class="ic">🍽️</span><div><b>Ресторанти и доставка</b><span>Вашите препоръки с галерия и бързи линкове към Wolt, Glovo и др.</span></div></div>
         <div class="ab-feat"><span class="ic">🥐</span><div><b>Допълнителни услуги</b><span>Закуска, трансфер или късно напускане — с бутон за поръчка.</span></div></div>
-        <div class="ab-feat"><span class="ic">📅</span><div><b>Календар на заетостта</b><span>Свързва се с Airbnb и се обновява сам — гостът вижда свободните дати.</span></div></div>
+        <div class="ab-feat"><span class="ic">📅</span><div><b>Календар на заетостта</b><span>Свързва се с Airbnb или Booking.com и се обновява сам — гостът вижда свободните дати.</span></div></div>
         <div class="ab-feat"><span class="ic">📋</span><div><b>Правила на дома</b><span>Час за настаняване и напускане, тишина, пушене, домашни любимци.</span></div></div>
         <div class="ab-feat"><span class="ic">👤</span><div><b>Контакт с домакина</b><span>Обаждане, Viber, WhatsApp и Telegram с едно докосване.</span></div></div>
         <div class="ab-feat"><span class="ic">⭐</span><div><b>Отзиви от гостите</b><span>Идват направо във Вашия панел — разбирате за проблем, преди да стигне до Airbnb.</span></div></div>
@@ -766,16 +798,16 @@
     <section class="ab-section" id="zayavka">
       <h2>Заявете Вашия наръчник</h2>
       <p class="ab-sub">
-        Изпратете ни линк към обявата си в Airbnb и как да се свържем с Вас.
+        Изпратете ни линк към обявата си в Airbnb или Booking.com и как да се свържем с Вас.
         Ще разгледаме имота и ще Ви се обадим, за да уточним подробностите.
       </p>
       <div class="contact-container ab-form-wrap">
         <form id="airbnbForm" novalidate>
           <div class="ab-form-grid">
             <div class="form-group full">
-              <label for="abListing">Линк към обявата в Airbnb <span class="req">*</span></label>
+              <label for="abListing">Линк към обявата в Airbnb или Booking.com <span class="req">*</span></label>
               <input type="url" id="abListing" placeholder="https://www.airbnb.com/rooms/…" required>
-              <div class="ab-hint">Копирайте го от приложението на Airbnb: обявата → Споделяне → Копиране на линка.</div>
+              <div class="ab-hint">Копирайте го от приложението на Airbnb или Booking.com: обявата → Споделяне → Копиране на линка.</div>
             </div>
             <div class="form-group full">
               <label for="abMore">Други обяви (по желание)</label>
@@ -852,8 +884,12 @@
           <p>Не. Страниците с наръчници са скрити от търсачките и се отварят само от линка на стойката. Календарът показва единствено заетите дати, без данни за гостите.</p>
         </details>
         <details>
-          <summary>Подходящо ли е за Booking, къщи за гости и малки хотели?</summary>
-          <p>Да. Наръчникът не зависи от платформата. Календарът на заетостта се свързва с Airbnb, а всичко останало работи за всеки вид настаняване.</p>
+          <summary>Работят ли стойките за Booking.com?</summary>
+          <p>Да. NFC стойките и дигиталният наръчник работят за апартаменти и къщи в Booking.com точно както за Airbnb. Гостът докосва стойката с телефона и отваря наръчника, а календарът на заетостта се свързва с обявата Ви в Booking.com.</p>
+        </details>
+        <details>
+          <summary>Подходящо ли е за Booking.com, къщи за гости и малки хотели?</summary>
+          <p>Да. Стойките и наръчникът работят еднакво за Airbnb, Booking.com, къщи за гости и малки хотели. Календарът на заетостта се свързва с календара на обявата Ви в Airbnb или Booking.com (iCal линк) и се обновява сам.</p>
         </details>
       </div>
     </section>
@@ -946,7 +982,7 @@
 
         // Своя проверка с ясни съобщения вместо балончетата на браузъра
         var checks = [
-          [listing, /^https?:\/\/\S+\.\S+/i.test(listing.value.trim()), 'Поставете линк към обявата си в Airbnb (започва с https://).'],
+          [listing, /^https?:\/\/\S+\.\S+/i.test(listing.value.trim()), 'Поставете линк към обявата си в Airbnb или Booking.com (започва с https://).'],
           [name, name.value.trim().length >= 2, 'Напишете името си.'],
           [phone, phone.value.replace(/\D/g, '').length >= 6, 'Напишете телефон за връзка.'],
           [email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()), 'Напишете валиден имейл.']
@@ -965,9 +1001,9 @@
         var count = document.getElementById('abCount').value;
         var payload = {
           access_key: '5baff5af-db3e-4088-9352-1381b4a700ec',
-          subject: 'Заявка за Airbnb наръчник (' + name.value.trim() + ')',
+          subject: 'Заявка за Airbnb/Booking наръчник (' + name.value.trim() + ')',
           from_name: 'NFC Bulgaria — Airbnb',
-          service: 'NFC Стойки за Airbnb + Дигитален Наръчник за Гости',
+          service: 'NFC Стойки за Airbnb и Booking.com + Дигитален Наръчник за Гости',
           name: name.value.trim(),
           phone: phone.value.trim(),
           email: email.value.trim(),
@@ -1009,7 +1045,7 @@
 
   <script src="index.js?v=20260824"></script>
   <!-- Превод BG / EN / RO -->
-  <script src="i18n-data.js?v=20261213"></script>
+  <script src="i18n-data.js?v=20261214"></script>
   <script src="i18n.js?v=20260824"></script>
 </body>
 </html>
