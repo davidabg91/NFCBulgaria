@@ -8,6 +8,10 @@
  * ===================================================================== */
 window.I18N_DATA = {
   en: {
+    "Всичко включено": "All inclusive",
+    "Включва: 2 NFC стойки с Ваш дизайн, персонален наръчник за гости на nfcbulgaria.com и панел за управление.": "Includes: 2 NFC stands with your design, a personal guest guide on nfcbulgaria.com and a management panel.",
+    "На Ваш собствен домейн": "On your own domain",
+    "и 40 € / година за поддръжка и плащане на домейна.": "plus 40 € / year for maintenance and the domain fee.",
     "NFC стойки за": "NFC stands for",
     "+ Дигитален Наръчник": "+ Digital Guest Guide",
     "Гостът допира телефона си до стойката в апартамента и отваря Вашия дигитален наръчник: Wi-Fi паролата с копиране с едно докосване, инструкции за настаняване, правила на дома, препоръки за ресторанти и забележителности, календар на заетостта и бърз контакт с Вас. По-малко въпроси по телефона, по-добри отзиви.": "Guests tap their phone on the stand in the apartment and open your digital guest guide: the Wi-Fi password with one-tap copy, check-in instructions, house rules, restaurant and sightseeing tips, an availability calendar and a quick way to reach you. Fewer phone calls, better reviews.",
@@ -21,9 +25,7 @@ window.I18N_DATA = {
     "идват директно при Вас": "comes straight to you",
     "Заетост от Airbnb": "Airbnb availability",
     "— календарът се обновява сам": "— the calendar updates itself",
-    "Пакет за 2 апартамента": "Package for 2 apartments",
     "/ еднократно": "/ one-off",
-    "Включва: 2 NFC стойки с Ваш дизайн и персонален наръчник за гости.": "Includes: 2 NFC stands with your design and a personal guest guide.",
     "Виж Примерен Наръчник 🏠": "See a Sample Guide 🏠",
     "Поискай Оферта": "Request a Quote",
     "NFC Стойки за Airbnb + Дигитален Наръчник": "NFC Stands for Airbnb + Digital Guest Guide",
@@ -953,6 +955,10 @@ window.I18N_DATA = {
     "Добави служител": "Add employee",
 },
   ro: {
+    "Всичко включено": "Totul inclus",
+    "Включва: 2 NFC стойки с Ваш дизайн, персонален наръчник за гости на nfcbulgaria.com и панел за управление.": "Include: 2 suporturi NFC cu designul dumneavoastră, un ghid personal pentru oaspeți pe nfcbulgaria.com și un panou de administrare.",
+    "На Ваш собствен домейн": "Pe propriul dumneavoastră domeniu",
+    "и 40 € / година за поддръжка и плащане на домейна.": "plus 40 € / an pentru întreținere și plata domeniului.",
     "NFC стойки за": "Suporturi NFC pentru",
     "+ Дигитален Наръчник": "+ Ghid digital pentru oaspeți",
     "Гостът допира телефона си до стойката в апартамента и отваря Вашия дигитален наръчник: Wi-Fi паролата с копиране с едно докосване, инструкции за настаняване, правила на дома, препоръки за ресторанти и забележителности, календар на заетостта и бърз контакт с Вас. По-малко въпроси по телефона, по-добри отзиви.": "Oaspetele atinge suportul din apartament cu telefonul și deschide ghidul dumneavoastră digital: parola Wi-Fi copiată dintr-o atingere, instrucțiuni de cazare, regulile casei, recomandări de restaurante și obiective turistice, calendarul disponibilității și contact rapid cu dumneavoastră. Mai puține apeluri, recenzii mai bune.",
@@ -966,9 +972,7 @@ window.I18N_DATA = {
     "идват директно при Вас": "ajung direct la dumneavoastră",
     "Заетост от Airbnb": "Disponibilitate din Airbnb",
     "— календарът се обновява сам": "— calendarul se actualizează singur",
-    "Пакет за 2 апартамента": "Pachet pentru 2 apartamente",
     "/ еднократно": "/ o singură dată",
-    "Включва: 2 NFC стойки с Ваш дизайн и персонален наръчник за гости.": "Include: 2 suporturi NFC cu designul dumneavoastră și un ghid personal pentru oaspeți.",
     "Виж Примерен Наръчник 🏠": "Vezi un ghid exemplu 🏠",
     "Поискай Оферта": "Cere o ofertă",
     "NFC Стойки за Airbnb + Дигитален Наръчник": "Suporturi NFC pentru Airbnb + Ghid digital",
