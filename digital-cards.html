@@ -3,125 +3,559 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Софтуерна Платформа за Дигитални Визитки — NFC Bulgaria</title>
+  <title>Дигитална NFC визитка с профил, статистики и фирмен портал — NFC Bulgaria</title>
   <link rel="icon" type="image/webp" href="assets/favicon.webp">
-  <meta name="description" content="Подробно описание на всички софтуерни функции за дигитални визитки на NFC Bulgaria - без абонаменти, с анализ на посещенията, превод на 10 езика и управление на екипи.">
+  <link rel="canonical" href="https://nfcbulgaria.com/digital-cards.html">
+  <meta name="description" content="NFC визитка с Ваш дизайн и безплатен дигитален профил: клиентът запазва контакта Ви с едно докосване, пише Ви във Viber или WhatsApp и Ви оставя номера си. Статистики, 4 езика, без месечна такса.">
+
+  <meta property="og:title" content="Дигитална NFC визитка Pro Max — NFC Bulgaria">
+  <meta property="og:description" content="Едно докосване — и контактът Ви е в телефона на клиента. Профил, статистики и получени контакти в панел, без абонамент.">
+  <meta property="og:image" content="https://nfcbulgaria.com/assets/digital/profile-top.webp">
+  <meta property="og:url" content="https://nfcbulgaria.com/digital-cards.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="bg_BG">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "NFC дигитална визитка Pro Max",
+      "serviceType": "NFC дигитални визитки",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "NFC Bulgaria",
+        "url": "https://nfcbulgaria.com/",
+        "telephone": "+359876141826"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "България"
+      },
+      "description": "NFC визитка с Ваш дизайн и безплатен дигитален профил: запазване на контакта с едно докосване, бутони за Viber и WhatsApp, 4 езика, статистики и получени контакти в панел, без месечна такса.",
+      "url": "https://nfcbulgaria.com/digital-cards.html"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Трябва ли клиентът да има приложение?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Не. Профилът се отваря в браузъра на телефона веднага след докосване на картата или сканиране на QR кода."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Работи ли с iPhone и с телефони без NFC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Съвременните iPhone и Android телефони четат NFC. За телефони без NFC на гърба на картата има QR код, който отваря същия профил."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Плащам ли месечна такса?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Не. Плащате само картата — профилът, панелът и статистиките са безплатни. Месечни са само добавките портфолио и фирмен портал, ако ги включите."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Какво става, ако сменя телефона или работата си?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Променяте данните от панела и картата веднага води към новата информация. Не е нужно да поръчвате нова карта."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Мога ли да поръчам визитки за целия екип?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Всеки служител получава своя карта и профил, а с фирмения портал управителят вижда и управлява всички визитки от едно място."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нямам дизайн. Помагате ли?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Изпращате ни логото и данните, а нашият екип Ви съдейства с дизайна безплатно."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Начало",
+          "item": "https://nfcbulgaria.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Дигитални визитки",
+          "item": "https://nfcbulgaria.com/digital-cards.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/spacegrotesk-400-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/syne-800-latin.woff2" crossorigin>
   <link rel="stylesheet" href="fonts.css?v=20260824">
   <link rel="stylesheet" href="index.css?v=20261209">
   <style>
-    .features-page-content {
-      padding: 7.5rem 0 8rem;
+    .nav-links a.is-current { color: var(--primary); }
+
+    .ab-page { padding-top: 7.5rem; padding-bottom: 4rem; }
+    /* index.css дава на всеки <section> по 8rem отгоре и отдолу —
+       тук разстоянията се управляват с margin. */
+    .ab-page > section { padding-top: 0; padding-bottom: 0; }
+
+    .ab-eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: var(--font-mono);
+      font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--primary);
+      border: 1px solid var(--glass-border);
+      border-radius: 100px;
+      padding: .4rem 1rem;
+      margin-bottom: 1.5rem;
     }
-    .features-header {
-      text-align: center;
-      margin-bottom: 5rem;
+    .ab-lead { font-size: 1.15rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 1.4rem; }
+    .ab-lead strong { color: var(--text); font-weight: 600; }
+
+    .ab-cta-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+    .ab-btn-ghost {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .8rem 1.6rem;
+      border: 1px solid var(--glass-border);
+      border-radius: 100px;
+      color: var(--text); text-decoration: none;
+      font-weight: 600; font-size: .95rem;
+      transition: all .3s ease;
     }
-    .features-header h1 {
-      font-family: var(--font-heading);
-      font-size: 3rem;
-      margin-bottom: 1.2rem;
-    }
-    .features-grid {
+    .ab-btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* ---------- герой ---------- */
+    .ab-hero {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 2.5rem;
-      margin-bottom: 5rem;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 4.5rem;
     }
-    .feature-detail-card {
-      background: rgba(17, 24, 39, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2.5rem;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      backdrop-filter: blur(10px);
+    @media (max-width: 900px) { .ab-hero { grid-template-columns: 1fr; gap: 2.5rem; } }
+    .ab-hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.1rem, 4.6vw, 3.3rem);
+      line-height: 1.08;
+      margin-bottom: 1.3rem;
+    }
+    .ab-hero-img {
       position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 30px 70px rgba(0,0,0,.45);
+    }
+    .ab-hero-img img { display: block; width: 100%; height: auto; }
+    .ab-hero-badge {
+      position: absolute; left: 1rem; right: 1rem; bottom: 1rem;
+      display: flex; align-items: center; gap: .8rem;
+      padding: .85rem 1rem;
+      border-radius: 16px;
+      background: rgba(6,10,20,.82);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(10px);
+      font-size: .88rem; line-height: 1.4;
+    }
+    .ab-hero-badge b { color: var(--primary); display: block; font-size: .95rem; }
+    .ab-hero-badge .ic {
+      flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(161,232,175,.12); color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .ab-facts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      margin-top: 2.5rem;
+      background: var(--glass-border);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
       overflow: hidden;
     }
-    .feature-detail-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: linear-gradient(to bottom, var(--primary), var(--secondary));
-      opacity: 0.8;
-    }
-    .feature-detail-card:hover {
-      border-color: rgba(0, 242, 255, 0.4);
-      transform: translateY(-5px);
-      box-shadow: 0 15px 35px rgba(0, 242, 255, 0.08);
-    }
-    .feature-icon-svg {
-      width: 44px;
-      height: 44px;
-      margin-bottom: 1.5rem;
-      color: var(--primary);
-      filter: drop-shadow(0 0 8px var(--primary-glow));
-      stroke-width: 1.75;
+    @media (max-width: 720px) { .ab-facts { grid-template-columns: repeat(2, 1fr); } }
+    .ab-fact { background: rgba(17,24,39,.72); padding: 1.3rem 1rem; }
+    .ab-fact b {
       display: block;
-      transition: all 0.3s ease;
-    }
-    .feature-detail-card:hover .feature-icon-svg {
-      color: var(--secondary);
-      filter: drop-shadow(0 0 12px rgba(161, 232, 175, 0.4));
-      transform: scale(1.1);
-    }
-    .feature-detail-card h3 {
       font-family: var(--font-heading);
-      font-size: 1.45rem;
-      margin-bottom: 1rem;
-      color: #fff;
-    }
-    .feature-detail-card p {
-      color: var(--text-muted);
-      line-height: 1.7;
-      font-size: 0.95rem;
-    }
-    .feature-detail-card ul {
-      margin-top: 1rem;
-      margin-left: 1.2rem;
-      color: var(--text-muted);
-      list-style-type: square;
-    }
-    .feature-detail-card li {
-      margin-bottom: 0.5rem;
-      font-size: 0.92rem;
-      line-height: 1.5;
-    }
-    .advantages-section {
-      background: rgba(0, 242, 255, 0.03);
-      border: 1px dashed rgba(0, 242, 255, 0.2);
-      border-radius: 24px;
-      padding: 3rem;
-      margin-bottom: 5rem;
-    }
-    .advantages-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 2rem;
-      margin-top: 2rem;
-    }
-    .adv-item h4 {
-      font-family: var(--font-heading);
-      font-size: 1.2rem;
+      font-size: clamp(1.3rem, 3vw, 1.6rem);
+      line-height: 1.1;
       color: var(--primary);
-      margin-bottom: 0.5rem;
+      margin-bottom: .35rem;
     }
-    .adv-item p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      line-height: 1.6;
-    }
-    .cta-box {
+    .ab-fact span { display: block; font-size: .8rem; color: var(--text-muted); line-height: 1.45; }
+
+    /* ---------- общи секции ---------- */
+    .ab-section { margin-bottom: 5rem; scroll-margin-top: 90px; }
+    .ab-section > h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+      margin-bottom: .7rem;
       text-align: center;
-      padding: 4rem 2rem;
-      background: linear-gradient(135deg, rgba(17, 24, 39, 0.8), rgba(30, 41, 59, 0.8));
-      border: 1px solid var(--primary);
+    }
+    .ab-section > .ab-sub {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 44rem;
+      margin: 0 auto 2.4rem;
+      line-height: 1.7;
+    }
+
+    .ab-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.4rem; }
+    .ab-card {
+      background: rgba(17, 24, 39, .55);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 1.8rem;
+      backdrop-filter: blur(10px);
+      transition: transform .3s ease, border-color .3s ease;
+    }
+    .ab-card:hover { transform: translateY(-4px); border-color: rgba(161,232,175,.4); }
+    .ab-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      margin-bottom: .7rem;
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .ab-card p { color: var(--text-muted); line-height: 1.7; font-size: .95rem; }
+    .ab-num {
+      font-family: var(--font-mono);
+      font-size: .8rem;
+      color: var(--primary);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      width: 30px; height: 30px;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ---------- пример с жив наръчник ---------- */
+    .ab-demo {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3rem;
+      align-items: center;
+      background: rgba(17,24,39,.5);
+      border: 1px solid var(--glass-border);
       border-radius: 24px;
-      box-shadow: 0 0 30px rgba(0, 242, 255, 0.1);
+      padding: 2.5rem;
+    }
+    @media (max-width: 860px) { .ab-demo { grid-template-columns: 1fr; justify-items: center; padding: 1.8rem 1.4rem; } }
+    .ab-demo h3 { font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: .6rem; }
+    .ab-demo .where { color: var(--primary); font-size: .9rem; margin-bottom: 1rem; }
+    .ab-demo p { color: var(--text-muted); line-height: 1.7; font-size: .95rem; margin-bottom: 1.4rem; }
+    .ab-demo-links { display: flex; flex-direction: column; gap: .55rem; }
+    .ab-demo-links a {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: .8rem 1.1rem;
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      color: var(--text); text-decoration: none;
+      font-size: .92rem;
+      transition: border-color .25s ease, background .25s ease;
+    }
+    .ab-demo-links a:hover { border-color: var(--primary); background: rgba(161,232,175,.06); }
+    .ab-demo-links a b { font-weight: 600; }
+    .ab-demo-links a span { color: var(--text-muted); font-size: .82rem; }
+
+    .ab-phone {
+      width: 300px;
+      height: 610px;
+      border-radius: 44px;
+      padding: 12px;
+      background: #05070d;
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.04);
+      position: relative;
+    }
+    .ab-phone::before {
+      content: ''; position: absolute; top: 20px; left: 50%;
+      width: 84px; height: 22px; border-radius: 20px;
+      transform: translateX(-50%);
+      background: #05070d; z-index: 2;
+    }
+    .ab-phone iframe {
+      width: 100%; height: 100%;
+      border: 0; border-radius: 34px;
+      background: #1a1714;
+      display: block;
+    }
+    @media (max-width: 380px) { .ab-phone { width: 270px; height: 560px; } }
+
+    /* ---------- галерия: какво вижда гостът ---------- */
+    .ab-shots {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 230px;
+      gap: 1.2rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: .4rem .2rem 1.2rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(161,232,175,.4) transparent;
+    }
+    .ab-shot { scroll-snap-align: start; margin: 0; }
+    .ab-shot button {
+      display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;
+      border-radius: 26px; overflow: hidden;
+      border: 6px solid #05070d;
+      box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.1);
+      transition: transform .3s ease;
+    }
+    .ab-shot button:hover { transform: translateY(-4px); }
+    .ab-shot img { display: block; width: 100%; height: auto; }
+    .ab-shot figcaption { margin-top: .8rem; font-size: .9rem; line-height: 1.45; color: var(--text-muted); }
+    .ab-shot figcaption b { display: block; color: var(--text); font-weight: 600; margin-bottom: .15rem; }
+    .ab-shots-hint { text-align: center; color: var(--text-muted); font-size: .85rem; margin-top: .4rem; }
+
+    /* ---------- галерия: панелът ---------- */
+    .ab-panel { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; }
+    @media (max-width: 760px) { .ab-panel { grid-template-columns: 1fr; } }
+    .ab-panel figure { margin: 0; }
+    .ab-panel figure.wide { grid-column: 1 / -1; }
+    .ab-panel button {
+      display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 18px 44px rgba(0,0,0,.45), 0 0 0 1px var(--glass-border);
+      transition: transform .3s ease;
+    }
+    .ab-panel button:hover { transform: translateY(-3px); }
+    .ab-panel img { display: block; width: 100%; height: auto; }
+    .ab-panel figcaption { margin-top: .9rem; color: var(--text-muted); font-size: .93rem; line-height: 1.6; }
+    .ab-panel figcaption b { color: var(--text); }
+
+    .ab-zoom {
+      position: fixed; inset: 0; z-index: 3000;
+      background: rgba(4,7,14,.94);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem; cursor: zoom-out;
+    }
+    .ab-zoom[hidden] { display: none; }
+    .ab-zoom img { max-width: min(96vw, 1600px); max-height: 92vh; width: auto; height: auto; border-radius: 12px; box-shadow: 0 30px 90px rgba(0,0,0,.7); }
+    .ab-zoom button {
+      position: absolute; top: 1rem; right: 1rem;
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06);
+      color: #fff; font-size: 1.2rem; cursor: pointer;
+    }
+
+    /* ---------- какво включва ---------- */
+    .ab-feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: .6rem 2.5rem; }
+    .ab-feat { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; padding: .7rem 0; }
+    .ab-feat .ic {
+      width: 34px; height: 34px; border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .ab-feat b { display: block; font-weight: 600; margin-bottom: .2rem; }
+    .ab-feat span { color: var(--text-muted); font-size: .9rem; line-height: 1.6; }
+
+    /* ---------- ползи ---------- */
+    .ab-uses { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+    .ab-use {
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 1.3rem 1.4rem;
+      background: rgba(17,24,39,.35);
+    }
+    .ab-use b { display: block; font-family: var(--font-heading); font-size: 1rem; margin-bottom: .4rem; }
+    .ab-use span { color: var(--text-muted); font-size: .88rem; line-height: 1.6; }
+
+    /* ---------- цени ---------- */
+    .ab-prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; max-width: 880px; margin: 0 auto; }
+    .ab-price {
+      position: relative;
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 2rem;
+      background: rgba(17,24,39,.55);
+      display: flex; flex-direction: column;
+    }
+    .ab-price.main { border-color: var(--primary); background: rgba(161,232,175,.06); }
+    .ab-price .lbl {
+      font-family: var(--font-mono);
+      font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: .7rem;
+    }
+    .ab-price .amount { font-family: var(--font-heading); font-size: 2.6rem; font-weight: 800; line-height: 1; color: #fff; }
+    .ab-price .amount small { font-family: var(--font-main); font-size: .95rem; font-weight: 400; color: var(--text-muted); }
+    .ab-price .yearly { margin-top: .5rem; color: var(--text); font-weight: 600; }
+    .ab-price ul { list-style: none; margin: 1.4rem 0 1.6rem; display: grid; gap: .6rem; }
+    .ab-price li { display: grid; grid-template-columns: auto 1fr; gap: .6rem; color: var(--text-muted); font-size: .93rem; line-height: 1.5; }
+    .ab-price li::before { content: '✓'; color: var(--primary); font-weight: 700; }
+    .ab-price .btn-primary, .ab-price .ab-btn-ghost { margin-top: auto; justify-content: center; text-align: center; text-decoration: none; }
+    .ab-price-note { text-align: center; color: var(--text-muted); font-size: .9rem; margin-top: 1.4rem; }
+
+    /* ---------- заявка ---------- */
+    .ab-form-wrap { max-width: 820px; margin: 0 auto; padding: 3rem; }
+    @media (max-width: 640px) { .ab-form-wrap { padding: 1.8rem 1.2rem; border-radius: 24px; } }
+    .ab-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; }
+    .ab-form-grid .full { grid-column: 1 / -1; }
+    @media (max-width: 640px) { .ab-form-grid { grid-template-columns: 1fr; } }
+    .ab-form-wrap .form-group { margin-bottom: 1.2rem; }
+    .ab-form-wrap label .req { color: var(--primary); }
+    .ab-hint { font-size: .8rem; color: var(--text-muted); margin-top: .4rem; line-height: 1.5; }
+    .ab-check {
+      display: flex; align-items: flex-start; gap: .7rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 400;
+      line-height: 1.5;
+      margin-bottom: 0;
+    }
+    .ab-check input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--primary); padding: 0; }
+    .ab-check span { color: var(--text-muted); font-size: .92rem; }
+    .ab-check span b { color: var(--text); }
+    .ab-privacy { font-size: .8rem; color: var(--text-muted); text-align: center; margin-top: 1rem; line-height: 1.6; }
+    .ab-privacy a { color: var(--primary); }
+    .ab-form-error { color: #ff6b6b; margin-top: 1rem; text-align: center; font-size: .95rem; }
+    .ab-honey { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    /* ---------- въпроси ---------- */
+    .ab-faq { max-width: 820px; margin: 0 auto; display: grid; gap: .8rem; }
+    .ab-faq details {
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      background: rgba(17,24,39,.45);
+      padding: 0 1.4rem;
+      transition: border-color .25s ease;
+    }
+    .ab-faq details[open] { border-color: rgba(161,232,175,.4); }
+    .ab-faq summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 1.15rem 0;
+      font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .ab-faq summary::-webkit-details-marker { display: none; }
+    .ab-faq summary::after { content: '+'; color: var(--primary); font-size: 1.4rem; line-height: 1; transition: transform .25s ease; }
+    .ab-faq details[open] summary::after { transform: rotate(45deg); }
+    .ab-faq details p { color: var(--text-muted); line-height: 1.7; padding-bottom: 1.2rem; font-size: .95rem; }
+
+    .ab-final {
+      text-align: center;
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 3rem 2rem !important;
+      background: rgba(17,24,39,.5);
+    }
+    .ab-final h2 { font-family: var(--font-heading); font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin-bottom: 1rem; }
+    .ab-final p { color: var(--text-muted); max-width: 40rem; margin: 0 auto 2rem; line-height: 1.7; }
+
+    /* ---------- дигитални визитки: допълнения към ab- стиловете ---------- */
+    .dc-hero-visual { position: relative; min-height: 520px; }
+    .dc-hero-card {
+      position: absolute; left: 0; top: 18%; width: 72%;
+      transform: rotate(-8deg);
+      border-radius: 18px; overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0,0,0,.55);
+      border: 1px solid var(--glass-border);
+    }
+    .dc-hero-card img { display: block; width: 100%; height: auto; }
+    .dc-hero-phone {
+      position: absolute; right: 2%; top: 0; width: 250px;
+      border-radius: 36px; border: 8px solid #05070d; overflow: hidden;
+      box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.12);
+      background: #05070d;
+    }
+    .dc-hero-phone img { display: block; width: 100%; height: auto; }
+    .dc-chip {
+      position: absolute; z-index: 2;
+      padding: .7rem 1rem; border-radius: 14px;
+      background: rgba(6,10,20,.88); border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(10px); font-size: .88rem; white-space: nowrap;
+      box-shadow: 0 14px 30px rgba(0,0,0,.4);
+      animation: dcFloat 5s ease-in-out infinite;
+    }
+    .dc-chip span { color: #0b101e; background: var(--primary); border-radius: 50%; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 800; margin-right: .4rem; }
+    .dc-chip b { color: var(--primary); font-size: 1.05rem; margin-right: .2rem; }
+    .dc-chip-a { left: 4%; bottom: 10%; }
+    .dc-chip-b { right: 0; bottom: 2%; animation-delay: -2.5s; }
+    @keyframes dcFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @media (prefers-reduced-motion: reduce) { .dc-chip { animation: none; } }
+    @media (max-width: 900px) {
+      .dc-hero-visual { min-height: 470px; max-width: 460px; width: 100%; margin: 0 auto; }
+      .dc-hero-phone { width: 210px; }
+    }
+    @media (max-width: 420px) {
+      .dc-hero-visual { min-height: 400px; }
+      .dc-hero-phone { width: 175px; border-width: 6px; border-radius: 28px; }
+      .dc-chip { font-size: .78rem; padding: .55rem .8rem; }
+    }
+
+    .dc-shots { grid-auto-columns: 240px; justify-content: center; }
+    @media (max-width: 1100px) { .dc-shots { justify-content: start; } }
+    .ab-panel .dc-tall { max-height: 520px; object-fit: cover; object-position: top; }
+
+    .dc-addons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+    @media (max-width: 960px) { .dc-addons { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; } }
+    .dc-addon {
+      display: flex; flex-direction: column;
+      border: 1px solid var(--glass-border); border-radius: 20px; overflow: hidden;
+      background: rgba(17,24,39,.55);
+      transition: transform .3s ease, border-color .3s ease;
+    }
+    .dc-addon:hover { transform: translateY(-4px); border-color: rgba(161,232,175,.4); }
+    .dc-addon-img { display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: #0b101e; overflow: hidden; cursor: zoom-in; }
+    .dc-addon-img img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+    .dc-addon-icon {
+      cursor: default; display: flex; align-items: center; justify-content: center; font-size: 4rem;
+      background: radial-gradient(circle at 50% 40%, rgba(0,242,255,.16), #0b101e 70%);
+    }
+    .dc-addon-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+    .dc-addon-body h3 { font-family: var(--font-heading); font-size: 1.15rem; margin-bottom: .6rem; }
+    .dc-addon-body p { color: var(--text-muted); font-size: .93rem; line-height: 1.65; }
+    .dc-addon-price { margin-top: auto; padding-top: 1rem; font-family: var(--font-mono); font-size: .88rem !important; }
+    .dc-addon-price strong { color: var(--primary); font-size: 1.25rem; }
+    .dc-addon-note { font-size: .82rem !important; margin-top: .3rem; }
+
+    .dc-compare { max-width: 900px; margin: 0 auto; border: 1px solid var(--glass-border); border-radius: 20px; overflow: hidden; }
+    .dc-row { display: grid; grid-template-columns: 1.2fr 1fr 1fr; }
+    .dc-row > span { padding: 1rem 1.2rem; border-top: 1px solid var(--glass-border); font-size: .94rem; line-height: 1.45; }
+    .dc-row > span:first-child { color: var(--text); font-weight: 600; }
+    .dc-head > span { border-top: 0; font-family: var(--font-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); background: rgba(17,24,39,.7); }
+    .dc-head > span:last-child { color: var(--primary); }
+    .dc-row .no { color: var(--text-muted); }
+    .dc-row .no::before { content: '✕ '; color: #f87171; }
+    .dc-row .yes { color: var(--text); background: rgba(161,232,175,.05); }
+    .dc-row .yes::before { content: '✓ '; color: var(--primary); font-weight: 700; }
+    @media (max-width: 640px) {
+      .dc-row { grid-template-columns: 1fr 1fr; }
+      .dc-row > span:first-child { grid-column: 1 / -1; padding-bottom: .2rem; background: rgba(17,24,39,.5); }
+      .dc-row > span:not(:first-child) { border-top: 0; font-size: .86rem; padding-top: .4rem; }
+      .dc-head > span:first-child { display: none; }
+      .dc-head > span:not(:first-child) { border-top: 0; }
     }
   </style>
 </head>
@@ -135,217 +569,301 @@
 
   <nav>
     <div class="container nav-content">
-      <div class="logo">
+      <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">
         <svg class="logo-svg" viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
           <rect x="2" y="2" width="36" height="26" rx="4" class="card-outline" />
           <rect x="8" y="10" width="8" height="8" rx="1" class="chip" />
           <path d="M22 8 Q30 15 22 22 M26 5 Q38 15 26 25" class="waves" />
         </svg>
         NFC<span>Bulgaria</span>
+      </a>
+      <ul class="nav-links">
+        <li class="has-sub">
+          <a href="index.html#features" aria-haspopup="true">Продукти<span class="nav-caret">▾</span></a>
+          <ul class="nav-sub">
+            <li><a href="index.html#digital-cards">NFC визитки</a></li>
+            <li><a href="digital-cards.html" class="is-current">Дигитални профили</a></li>
+            <li><a href="modeli-razmeri.html">Табели за Google отзиви</a></li>
+            <li><a href="airbnb.html">Airbnb наръчник</a></li>
+            <li><a href="video-pokani.html">Видео покани</a></li>
+            <li><a href="index.html#stickers">NFC стикери</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#kak-raboti">Как работи</a></li>
+        <li><a href="index.html#pricing">Цени</a></li>
+        <li><a href="index.html#reviews">Отзиви</a></li>
+        <li><a href="faq.html">Въпроси и отговори</a></li>
+        <li><a href="index.html#contact">Контакт</a></li>
+        <li class="mobile-only"><a href="login.html" style="color: var(--secondary); font-weight: 700;">Вход в Панел</a></li>
+        <li class="mobile-only"><a href="index.html?service=%D0%94%D0%B8%D0%B3%D0%B8%D1%82%D0%B0%D0%BB%D0%BD%D0%B0%20NFC%20%D0%92%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D0%B0%20(%D0%9F%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D0%B5%D0%BD%20%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%20%D0%B8%20%D0%9F%D0%B5%D1%87%D0%B0%D1%82)#contact" class="btn-primary" style="margin-top: 1rem;">Поръчай Визитка</a></li>
+      </ul>
+      <div class="menu-toggle" id="mobile-menu">
+        <span></span>
+        <span></span>
+        <span></span>
       </div>
-      <div style="display: flex; gap: 0.8rem; align-items: center;">
-        <a href="index.html" class="btn-primary" style="padding: 0.5rem 1.5rem; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
-          <span>←</span> Назад
-        </a>
+      <div style="display: flex; gap: 0.8rem; align-items: center; margin-left: 1.5rem;">
+        <a href="login.html" class="btn-primary nav-cta-desktop" style="padding: 0.5rem 1.4rem; font-size: 0.9rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: #fff; box-shadow: none;">Вход</a>
+        <a href="index.html?service=%D0%94%D0%B8%D0%B3%D0%B8%D1%82%D0%B0%D0%BB%D0%BD%D0%B0%20NFC%20%D0%92%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D0%B0%20(%D0%9F%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D0%B5%D0%BD%20%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%20%D0%B8%20%D0%9F%D0%B5%D1%87%D0%B0%D1%82)#contact" class="btn-primary nav-cta-desktop" style="padding: 0.5rem 1.4rem; font-size: 0.9rem;">Поръчай</a>
       </div>
     </div>
   </nav>
 
-  <!-- Езикът се избира на началната страница и се помни. Тук контейнерът
-       стои скрит само за да не създаде i18n.js плаващи бутони. -->
+  <!-- Езикът се избира на началната страница и се помни. -->
   <div class="container site-lang" hidden><div id="langSwitch"></div></div>
 
-  <main class="container features-page-content">
-    <div class="features-header">
-      <h1>Дигитални Профили <span class="gradient-text">Pro Max</span></h1>
-      <p style="color: var(--text-muted); max-width: 800px; margin: 0 auto; font-size: 1.15rem; line-height: 1.6;">
-        Пълно описание на безплатния софтуер и функционалности за дигитални визитки на NFC Bulgaria. Научете как работи платформата и какви възможности предлага.
-      </p>
+  <main class="container ab-page">
+
+    <!-- ===== Герой ===== -->
+    <section class="ab-hero">
+      <div>
+        <span class="ab-eyebrow">📇 Дигитална визитка Pro Max</span>
+        <h1>Една NFC карта. <span class="gradient-text">Цялата Ви визитка</span> в телефона на клиента.</h1>
+        <p class="ab-lead">Клиентът допира картата до телефона си и отваря Вашия профил: <strong>запазва контакта с едно докосване</strong>, пише Ви във Viber или WhatsApp и Ви оставя своя номер. Вие виждате всичко в панела — <strong>без приложение и без месечна такса</strong>.</p>
+        <div class="ab-cta-row">
+          <a href="index.html?service=%D0%94%D0%B8%D0%B3%D0%B8%D1%82%D0%B0%D0%BB%D0%BD%D0%B0%20NFC%20%D0%92%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D0%B0%20(%D0%9F%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D0%B5%D0%BD%20%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%20%D0%B8%20%D0%9F%D0%B5%D1%87%D0%B0%D1%82)#contact" class="btn-primary">Поръчай Визитка</a>
+          <a href="demo-profile.html" target="_blank" rel="noopener" class="ab-btn-ghost">Отвори Демо Профил ↗</a>
+        </div>
+      </div>
+      <div class="dc-hero-visual">
+        <div class="dc-hero-card"><img src="assets/home/vizitki.webp" alt="NFC визитка с персонален дизайн" width="800" height="600" fetchpriority="high"></div>
+        <div class="dc-hero-phone"><img src="assets/digital/profile-top.webp" alt="Дигитален профил, отворен на телефон след докосване на картата" width="600" height="1298" fetchpriority="high"></div>
+        <div class="dc-chip dc-chip-a"><span>✓</span> Контактът е запазен</div>
+        <div class="dc-chip dc-chip-b"><b>504</b> сканирания този месец</div>
+      </div>
+    </section>
+
+    <div class="ab-facts" style="margin-top: -1.5rem; margin-bottom: 5rem;">
+      <div class="ab-fact"><b>1 докосване</b><span>и контактът Ви е в телефона на клиента</span></div>
+      <div class="ab-fact"><b>0 € / мес.</b><span>за профила и панела — без абонамент</span></div>
+      <div class="ab-fact"><b>4 езика</b><span>BG · EN · DE · RO — превежда се сама</span></div>
+      <div class="ab-fact"><b>NFC + QR</b><span>работи с всеки телефон</span></div>
     </div>
 
-    <!-- Features Grid -->
-    <div class="features-grid">
-      
-      <!-- Card 1: Branding -->
-      <div class="feature-detail-card" data-aos>
-        <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
-        <h3>Персонален Брандинг</h3>
-        <p>Вашата визитка е огледало на Вашия бранд. Профилът Ви съдържа:</p>
-        <ul>
-          <li>Професионален аватар и логото на Вашата компания.</li>
-          <li>Длъжност, фирма и персонален брандинг бадж (напр. PRO).</li>
-          <li>Интуитивна цветова схема с висока визуализация.</li>
-        </ul>
-      </div>
-
-      <!-- Card 2: Automatic Translation -->
-      <div class="feature-detail-card" data-aos>
-        <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="2" y1="12" x2="22" y2="12"></line>
-          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-        </svg>
-        <h3>Автоматичен Превод и Езици</h3>
-        <p>Интелигентно локализиране при работа с чуждестранни клиенти и партньори:</p>
-        <ul>
-          <li>Интегриран селектор на езици (BG, EN, DE, RO) за светкавичен превод на визитката.</li>
-          <li>Автоматично разпознаване на езика на браузъра (navigator.language) при отваряне.</li>
-          <li>Пълно превеждане на интерфейса, длъжността, съобщенията и формата за контакт.</li>
-        </ul>
-      </div>
-
-      <!-- Card 3: Saves Counter -->
-      <div class="feature-detail-card" data-aos>
-        <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-          <polyline points="17 21 17 13 7 13 7 21"></polyline>
-          <polyline points="7 3 7 8 15 8"></polyline>
-        </svg>
-        <h3>Свалени Контакти (Saves Count)</h3>
-        <p>Виждате точно колко клиенти са запазили данните Ви директно в телефона си:</p>
-        <ul>
-          <li>Следи броя сваляния на електронния vCard файл през базата данни.</li>
-          <li>Пълна поверителност — броят се вижда само от Вас в личния Ви панел.</li>
-          <li>Помага за измерване на реалния мрежов успех и изграждане на бизнес контакти.</li>
-        </ul>
-      </div>
-
-      <!-- Card 4: Lead Capture -->
-      <div class="feature-detail-card" data-aos>
-        <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-          <circle cx="9" cy="7" r="4"></circle>
-          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-        </svg>
-        <h3>Форма за Размяна на Контакти</h3>
-        <p>Позволява на хората да Ви изпратят своите контакти обратно на момента:</p>
-        <ul>
-          <li>Форма за бързо въвеждане на име и телефонен номер.</li>
-          <li>Записите се пазят в базата данни и се достъпват от Вашето табло.</li>
-          <li>Предотвратява нуждата клиентът да диктува или пише контактите си.</li>
-        </ul>
-      </div>
-
-      <!-- Card 5: Scan Analytics -->
-      <div class="feature-detail-card" data-aos>
-        <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="20" x2="18" y2="10"></line>
-          <line x1="12" y1="20" x2="12" y2="4"></line>
-          <line x1="6" y1="20" x2="6" y2="14"></line>
-        </svg>
-        <h3>Прегледи и Сканирания на Профила</h3>
-        <p>Пълен одит на ефективността на Вашата физическа визитка:</p>
-        <ul>
-          <li>Следене в реално време колко пъти е бил отворен профилът Ви.</li>
-          <li>Графична статистика на дневните сканирания на Вашата карта.</li>
-          <li>Визуализация на анализите през Вашия личен клиентски панел.</li>
-        </ul>
-      </div>
-
-      <!-- Card 6: Click Tracking -->
-      <div class="feature-detail-card" data-aos>
-        <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <circle cx="12" cy="12" r="6"></circle>
-          <circle cx="12" cy="12" r="2"></circle>
-        </svg>
-        <h3>Следене на Кликове (Click Audit)</h3>
-        <p>Разберете кои действия и връзки са най-интересни за клиентите Ви:</p>
-        <ul>
-          <li>Регистриране на кликове към социални мрежи (LinkedIn, Facebook, Instagram).</li>
-          <li>Проследяване на действия и разговори в чат платформи (WhatsApp, Viber).</li>
-          <li>Отчитане на препратки към Вашия фирмен уебсайт или онлайн календар (Calendly).</li>
-        </ul>
-      </div>
-
-      <!-- Card 7: Team Dashboard -->
-      <div class="feature-detail-card" data-aos style="grid-column: span 1;">
-        <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-        </svg>
-        <h3>Фирмен Портал (HubSpot Lite)</h3>
-        <p>Пълна CRM система за проследяване и контрол на търговските екипи:</p>
-        <ul>
-          <li><strong>Резултатна таблица (Leaderboard):</strong> Класира Вашите служители по брой успешно събрани контакти в реално време.</li>
-          <li><strong>Инспекция на контакти:</strong> Преглед и изтегляне на конкретните клиенти (leads), привлечени от всеки служител.</li>
-          <li><strong>KPI показатели на екипа:</strong> Общ брой сканирания на карти, свалени визитки и събрани лийдове за цялата фирма.</li>
-          <li><strong>Централно управление:</strong> Бързо добавяне на служители, подмяна на връзки и контрол от администратора.</li>
-        </ul>
-      </div>
-
-      <!-- Card 8: Email Webhook Integration -->
-      <div class="feature-detail-card" data-aos>
-        <svg class="feature-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-          <polyline points="22,6 12,13 2,6"></polyline>
-        </svg>
-        <h3>Имейл Известия при Нов Контакт</h3>
-        <p>Никога не изпускайте потенциален клиент, благодарение на Make.com:</p>
-        <ul>
-          <li>Автоматично изпращане на сигнал към Make.com webhook.</li>
-          <li>SMTP имейл известия в реално време за новите получени лийдове.</li>
-          <li>Форматирани имейли с име и телефон на клиента, изпратени до Вас.</li>
-        </ul>
-      </div>
-
-    </div>
-
-    <!-- Advantages Section -->
-    <div class="advantages-section" data-aos>
-      <h2 style="font-family: var(--font-heading); font-size: 1.8rem; text-align: center; margin-bottom: 2rem;">Основни Предимства на Нашата Платформа</h2>
-      <div class="advantages-grid">
-        
-        <div class="adv-item">
-          <h4 style="display: flex; align-items: center; gap: 8px; font-family: var(--font-heading); font-size: 1.2rem; color: var(--primary); margin-bottom: 0.5rem;">
-            <svg style="width: 20px; height: 20px; color: var(--secondary); filter: drop-shadow(0 0 5px rgba(161, 232, 175, 0.4));" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            Без Месечни Абонаменти
-          </h4>
-          <p>Повечето платформи изискват месечна такса. При NFC Bulgaria софтуерната платформа е напълно <strong>безплатна за ползване</strong>. Плащате само веднъж за физическата NFC карта.</p>
+    <!-- ===== Как работи ===== -->
+    <section class="ab-section" id="kak-raboti">
+      <h2>Как <span class="gradient-text">работи</span></h2>
+      <p class="ab-sub">Три стъпки — и визитката Ви работи за Вас всеки ден.</p>
+      <div class="ab-steps">
+        <div class="ab-card" data-aos>
+          <h3><span class="ab-num">01</span> Поръчвате картата</h3>
+          <p>PVC карта 85.6 × 54 мм с двустранен пълноцветен печат, NFC чип и QR код. С дизайна Ви помагаме безплатно.</p>
         </div>
-
-        <div class="adv-item">
-          <h4 style="display: flex; align-items: center; gap: 8px; font-family: var(--font-heading); font-size: 1.2rem; color: var(--primary); margin-bottom: 0.5rem;">
-            <svg style="width: 20px; height: 20px; color: var(--primary); filter: drop-shadow(0 0 5px var(--primary-glow));" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
-            Динамична Актуализация
-          </h4>
-          <p>Сменили сте си телефона, имейла или длъжността? Променяте ги за секунди през Вашето табло. Физическата Ви визитка продължава да работи с новата информация.</p>
+        <div class="ab-card" data-aos>
+          <h3><span class="ab-num">02</span> Попълвате профила</h3>
+          <p>От панела добавяте снимка, лого, телефони, линкове и работно време. Променяте ги по всяко време — без нова карта.</p>
         </div>
-
-        <div class="adv-item">
-          <h4 style="display: flex; align-items: center; gap: 8px; font-family: var(--font-heading); font-size: 1.2rem; color: var(--primary); margin-bottom: 0.5rem;">
-            <svg style="width: 20px; height: 20px; color: var(--secondary); filter: drop-shadow(0 0 5px rgba(161, 232, 175, 0.4));" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 2 5.5a7 7 0 0 1-7 7h-3z"></path><path d="M9 22v-6"></path></svg>
-            Екологичност и Устойчивост
-          </h4>
-          <p>Спестете отпечатването на хиляди хартиени визитки, които често биват изхвърляни. Една смарт NFC визитка е достатъчна за цял живот.</p>
+        <div class="ab-card" data-aos>
+          <h3><span class="ab-num">03</span> Допирате и споделяте</h3>
+          <p>Клиентът допира картата или сканира QR кода и профилът се отваря веднага. Не му трябва приложение.</p>
         </div>
-
-        <div class="adv-item">
-          <h4 style="display: flex; align-items: center; gap: 8px; font-family: var(--font-heading); font-size: 1.2rem; color: var(--primary); margin-bottom: 0.5rem;">
-            <svg style="width: 20px; height: 20px; color: var(--primary); filter: drop-shadow(0 0 5px var(--primary-glow));" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-            Двуканално Споделяне
-          </h4>
-          <p>Картата работи с вграден безконтактен NFC чип за новите телефони и индивидуален QR код за по-старите модели, гарантирайки 100% съвместимост.</p>
-        </div>
-
       </div>
-    </div>
+    </section>
 
-    <!-- CTA Box -->
-    <div class="cta-box" data-aos>
-      <h2 style="font-family: var(--font-heading); font-size: 2.2rem; margin-bottom: 1rem;">Искате да дигитализирате Вашата марка?</h2>
-      <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 2.5rem auto; line-height: 1.6;">
-        Поръчайте Вашата премиум NFC визитка днес с уникален дизайн и вземете достъп до пълния софтуерен пакет напълно безплатно.
-      </p>
-      <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
-        <a href="index.html#contact" class="btn-primary" style="padding: 0.8rem 2.2rem; text-decoration: none; box-shadow: 0 0 20px rgba(0, 242, 255, 0.45);">Поръчайте Карта 💳</a>
-        <a href="demo-profile.html" target="_blank" class="btn-primary" style="padding: 0.8rem 2.2rem; text-decoration: none; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: #fff;">Отворете Демо 📱</a>
+    <!-- ===== Какво вижда клиентът ===== -->
+    <section class="ab-section" id="profil">
+      <h2>Какво вижда <span class="gradient-text">клиентът</span></h2>
+      <p class="ab-sub">Реални снимки от демо профила. Натиснете снимка, за да я увеличите.</p>
+      <div class="ab-shots dc-shots">
+        <figure class="ab-shot">
+          <button type="button" data-zoom="assets/digital/profile-top.webp"><img src="assets/digital/profile-top.webp" alt="Профил със снимка, длъжност и работно време" width="600" height="1298" loading="lazy" decoding="async"></button>
+          <figcaption><b>Снимка, длъжност и работно време</b>„В момента е на работа“ се сменя само според часовете Ви.</figcaption>
+        </figure>
+        <figure class="ab-shot">
+          <button type="button" data-zoom="assets/digital/profile-links.webp"><img src="assets/digital/profile-links.webp" alt="Бутони за телефон, имейл, Viber, LinkedIn, сайт и Google Maps" width="600" height="1298" loading="lazy" decoding="async"></button>
+          <figcaption><b>Всички начини за връзка</b>Телефон, имейл, Viber, WhatsApp, LinkedIn, сайт с логото Ви и Google Maps.</figcaption>
+        </figure>
+        <figure class="ab-shot">
+          <button type="button" data-zoom="assets/digital/profile-exchange.webp"><img src="assets/digital/profile-exchange.webp" alt="Форма „Изпрати ми твоите контакти“" width="600" height="1298" loading="lazy" decoding="async"></button>
+          <figcaption><b>Клиентът Ви оставя контакт</b>Формата „Изпрати ми твоите контакти“ праща името и телефона му директно при Вас.</figcaption>
+        </figure>
+        <figure class="ab-shot">
+          <button type="button" data-zoom="assets/digital/profile-en.webp"><img src="assets/digital/profile-en.webp" alt="Същият профил, преведен на английски" width="600" height="1298" loading="lazy" decoding="async"></button>
+          <figcaption><b>Сама се превежда</b>Отваря се на езика на телефона — български, английски, немски или румънски.</figcaption>
+        </figure>
       </div>
-    </div>
+      <p class="ab-shots-hint">← Плъзнете встрани за още →</p>
+    </section>
+
+    <!-- ===== Опитайте сами ===== -->
+    <section class="ab-section" id="demo">
+      <div class="ab-demo" data-aos>
+        <div>
+          <h3>Опитайте демо визитката</h3>
+          <p class="where">Точно това вижда клиентът, когато допре картата Ви.</p>
+          <p>Натиснете „Запази контакта“, сменете езика или изпратете контакт през формата — всичко работи като истинско. После вижте и демо панела, за да разберете какво получавате Вие.</p>
+          <div class="ab-demo-links">
+            <a href="demo-profile.html" target="_blank" rel="noopener"><b>Демо визитка</b><span>отваря се в нов прозорец ↗</span></a>
+            <a href="demo-dashboard.html" target="_blank" rel="noopener"><b>Демо панел</b><span>статистики, контакти и екип ↗</span></a>
+            <a href="features-tour.html" target="_blank" rel="noopener"><b>Обиколка за 60 секунди</b><span>всички функции накратко ↗</span></a>
+          </div>
+        </div>
+        <div class="ab-phone"><iframe src="demo-profile.html" title="Демо дигитална визитка" loading="lazy"></iframe></div>
+      </div>
+    </section>
+
+    <!-- ===== Панелът ===== -->
+    <section class="ab-section" id="panel">
+      <h2>Какво виждате <span class="gradient-text">Вие</span></h2>
+      <p class="ab-sub">Личният Ви панел — от телефона или компютъра. Данните на снимките са примерни.</p>
+      <div class="ab-panel">
+        <figure class="wide">
+          <button type="button" data-zoom="assets/digital/panel-analytics.webp"><img src="assets/digital/panel-analytics.webp" alt="Анализи: сканирания, запазвания, контакти и конверсия" width="1112" height="580" loading="lazy" decoding="async"></button>
+          <figcaption><b>Статистики.</b> Колко пъти е отворена визитката по дни, колко души са запазили контакта Ви, колко запитвания сте получили и какъв процент от тях стават клиенти.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" data-zoom="assets/digital/panel-leads.webp"><img src="assets/digital/panel-leads.webp" alt="Таблица с получените контакти и бутон за Excel" width="1112" height="840" loading="lazy" decoding="async"></button>
+          <figcaption><b>Получени контакти.</b> Всеки, който Ви е оставил номер, е тук — с бутони „Звънни“ и „Запази“ и сваляне в Excel. Получавате и имейл при всеки нов контакт.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" data-zoom="assets/digital/panel-edit.webp"><img src="assets/digital/panel-edit.webp" alt="Редактиране на профила в панела" width="568" height="1140" loading="lazy" decoding="async" class="dc-tall"></button>
+          <figcaption><b>Редактиране за секунди.</b> Нов телефон, нова длъжност или нов сайт — променяте го тук и картата веднага води към новата информация.</figcaption>
+        </figure>
+        <figure class="wide">
+          <button type="button" data-zoom="assets/digital/panel-team.webp"><img src="assets/digital/panel-team.webp" alt="Фирмен портал с визитките на целия екип" width="1400" height="597" loading="lazy" decoding="async"></button>
+          <figcaption><b>Фирмен портал (за фирми).</b> Като управител виждате визитките на всички служители — сканирания, контакти, класация — и редактирате всяка от своето табло.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Какво включва ===== -->
+    <section class="ab-section" id="vklyuchva">
+      <h2>Включено <span class="gradient-text">безплатно</span></h2>
+      <p class="ab-sub">Всичко това идва с всяка визитка, без месечна такса.</p>
+      <div class="ab-feats">
+        <div class="ab-feat"><span class="ic">💾</span><div><b>„Запази контакта“</b><span>Името, телефонът, имейлът и снимката Ви влизат директно в телефона на клиента.</span></div></div>
+        <div class="ab-feat"><span class="ic">💬</span><div><b>Бутони за връзка</b><span>Viber, WhatsApp, LinkedIn, Facebook, Instagram, сайт и Google Maps.</span></div></div>
+        <div class="ab-feat"><span class="ic">🏢</span><div><b>Логото на фирмата</b><span>Стои като банер към сайта Ви — брандът Ви е отпред.</span></div></div>
+        <div class="ab-feat"><span class="ic">🕘</span><div><b>Работно време</b><span>„В момента е на работа“ или „Извън работно време“ — автоматично.</span></div></div>
+        <div class="ab-feat"><span class="ic">🌍</span><div><b>4 езика</b><span>Български, английски, немски и румънски — според телефона на клиента.</span></div></div>
+        <div class="ab-feat"><span class="ic">📥</span><div><b>Контакти от клиенти</b><span>Форма „Изпрати ми твоите контакти“, имейл известие и сваляне в Excel.</span></div></div>
+        <div class="ab-feat"><span class="ic">📊</span><div><b>Статистики</b><span>Сканирания по дни, запазвания, запитвания и конверсия.</span></div></div>
+        <div class="ab-feat"><span class="ic">🔗</span><div><b>Бутон „Сподели“</b><span>Клиентът препраща визитката Ви на колега с едно натискане.</span></div></div>
+        <div class="ab-feat"><span class="ic">✏️</span><div><b>Промени по всяко време</b><span>Сменяте данните сами от панела — картата остава същата.</span></div></div>
+      </div>
+    </section>
+
+    <!-- ===== Добавки ===== -->
+    <section class="ab-section" id="dobavki">
+      <h2>Надградете, <span class="gradient-text">когато пожелаете</span></h2>
+      <p class="ab-sub">По желание — включвате ги от панела си, когато Ви потрябват.</p>
+      <div class="dc-addons">
+        <article class="dc-addon" data-aos>
+          <button type="button" class="dc-addon-img" data-zoom="assets/digital/themes.webp"><img src="assets/digital/themes.webp" alt="Премиум фонове за дигиталната визитка" width="1400" height="727" loading="lazy" decoding="async"></button>
+          <div class="dc-addon-body">
+            <h3>Премиум фонове</h3>
+            <p>9 дизайна за различни бизнеси — сменят визитката и цялата страница, която вижда клиентът. Купувате веднъж и остава Ваш.</p>
+            <p class="dc-addon-price"><strong>9.99 €</strong> еднократно</p>
+          </div>
+        </article>
+        <article class="dc-addon" data-aos>
+          <button type="button" class="dc-addon-img" data-zoom="assets/digital/portfolio.webp"><img src="assets/digital/portfolio.webp" alt="Портфолио със снимки и видеа във визитката" width="1200" height="720" loading="lazy" decoding="async" style="object-position: center;"></button>
+          <div class="dc-addon-body">
+            <h3>Портфолио във визитката</h3>
+            <p>Снимки и видеа от работата Ви, с описания, направо във визитката — галерия на цял екран. Файловете се смаляват автоматично, за да е визитката бърза.</p>
+            <p class="dc-addon-price">от <strong>8.99 €</strong> / месец</p>
+            <p class="dc-addon-note">Фото 8.99 € · Фото + Видео 16.99 € · Про 25.99 € на месец</p>
+          </div>
+        </article>
+        <article class="dc-addon" data-aos>
+          <button type="button" class="dc-addon-img" data-zoom="assets/digital/panel-team.webp"><img src="assets/digital/panel-team.webp" alt="Фирмен портал с визитките на екипа" width="1400" height="597" loading="lazy" decoding="async"></button>
+          <div class="dc-addon-body">
+            <h3>Фирмен портал</h3>
+            <p>Всички визитки на екипа на едно място: класация на служителите, всички запитвания и редакция на всяка визитка от едно табло.</p>
+            <p class="dc-addon-price">от <strong>6 €</strong> / месец</p>
+            <p class="dc-addon-note">За 5, 10, 20 или 40 служители</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Сравнение ===== -->
+    <section class="ab-section" id="sravnenie">
+      <h2>Хартиена или <span class="gradient-text">NFC визитка</span>?</h2>
+      <p class="ab-sub">Защо фирмите сменят купчината хартиени визитки с една карта.</p>
+      <div class="dc-compare" data-aos>
+        <div class="dc-row dc-head"><span></span><span>Хартиена визитка</span><span>NFC визитка</span></div>
+        <div class="dc-row"><span>Смените телефона или длъжността</span><span class="no">Печатате нови</span><span class="yes">Променяте за секунди</span></div>
+        <div class="dc-row"><span>Клиентът запазва контакта Ви</span><span class="no">Преписва на ръка</span><span class="yes">С едно докосване</span></div>
+        <div class="dc-row"><span>Кой се интересува от Вас</span><span class="no">Не знаете</span><span class="yes">Виждате в статистиките</span></div>
+        <div class="dc-row"><span>Контакт от клиента</span><span class="no">Само ако Ви се обади</span><span class="yes">Оставя Ви номер на място</span></div>
+        <div class="dc-row"><span>Чуждестранни клиенти</span><span class="no">Един език</span><span class="yes">4 езика автоматично</span></div>
+        <div class="dc-row"><span>Свършват ли</span><span class="no">Да — поръчвате отново</span><span class="yes">Една карта стига</span></div>
+      </div>
+    </section>
+
+    <!-- ===== Цени ===== -->
+    <section class="ab-section" id="ceni">
+      <h2>Колко <span class="gradient-text">струва</span></h2>
+      <p class="ab-sub">Плащате само картата. Профилът и панелът са безплатни завинаги.</p>
+      <div class="ab-prices">
+        <div class="ab-price main">
+          <div class="lbl">Профил и панел</div>
+          <div class="amount">0 € <small>/ месец</small></div>
+          <ul>
+            <li>Дигитален профил с всички бутони и 4 езика</li>
+            <li>Статистики, получени контакти и Excel</li>
+            <li>Промени по всяко време, без нова карта</li>
+            <li>Имейл при всеки нов контакт</li>
+          </ul>
+          <a href="demo-dashboard.html" target="_blank" rel="noopener" class="ab-btn-ghost">Виж Демо Панела ↗</a>
+        </div>
+        <div class="ab-price">
+          <div class="lbl">NFC карта</div>
+          <div class="amount">по оферта</div>
+          <p class="yearly" style="font-weight: 400; color: var(--text-muted);">Зависи от броя и от печата.</p>
+          <ul>
+            <li>Двустранен пълноцветен печат с Ваш дизайн</li>
+            <li>NFC чип и QR код, кодирани безплатно</li>
+            <li>Помощ с дизайна без доплащане</li>
+            <li>Карти без печат: 1.30 € (100+), 1.00 € (500+), 0.80 € (1000+)</li>
+          </ul>
+          <a href="index.html?service=%D0%94%D0%B8%D0%B3%D0%B8%D1%82%D0%B0%D0%BB%D0%BD%D0%B0%20NFC%20%D0%92%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D0%B0%20(%D0%9F%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D0%B5%D0%BD%20%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%20%D0%B8%20%D0%9F%D0%B5%D1%87%D0%B0%D1%82)#contact" class="btn-primary">Поискай Оферта</a>
+        </div>
+      </div>
+      <p class="ab-price-note">Добавките (премиум фон, портфолио, фирмен портал) са по желание и се включват от панела.</p>
+    </section>
+
+    <!-- ===== Въпроси ===== -->
+    <section class="ab-section" id="vaprosi">
+      <h2>Често задавани <span class="gradient-text">въпроси</span></h2>
+      <div class="ab-faq">
+        <details>
+          <summary>Трябва ли клиентът да има приложение?</summary>
+          <p>Не. Профилът се отваря в браузъра на телефона веднага след докосване на картата или сканиране на QR кода.</p>
+        </details>
+        <details>
+          <summary>Работи ли с iPhone и с телефони без NFC?</summary>
+          <p>Да. Съвременните iPhone и Android телефони четат NFC. За телефони без NFC на гърба на картата има QR код, който отваря същия профил.</p>
+        </details>
+        <details>
+          <summary>Плащам ли месечна такса?</summary>
+          <p>Не. Плащате само картата — профилът, панелът и статистиките са безплатни. Месечни са само добавките портфолио и фирмен портал, ако ги включите.</p>
+        </details>
+        <details>
+          <summary>Какво става, ако сменя телефона или работата си?</summary>
+          <p>Променяте данните от панела и картата веднага води към новата информация. Не е нужно да поръчвате нова карта.</p>
+        </details>
+        <details>
+          <summary>Мога ли да поръчам визитки за целия екип?</summary>
+          <p>Да. Всеки служител получава своя карта и профил, а с фирмения портал управителят вижда и управлява всички визитки от едно място.</p>
+        </details>
+        <details>
+          <summary>Нямам дизайн. Помагате ли?</summary>
+          <p>Да. Изпращате ни логото и данните, а нашият екип Ви съдейства с дизайна безплатно.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== Финал ===== -->
+    <section class="ab-section ab-final" data-aos>
+      <h2>Готови за визитка, която <span class="gradient-text">работи за Вас</span>?</h2>
+      <p>Поръчайте NFC визитка с Ваш дизайн и вземете профила и панела безплатно. Ще Ви се обадим, за да уточним дизайна и броя.</p>
+      <div class="ab-cta-row" style="justify-content: center;">
+        <a href="index.html?service=%D0%94%D0%B8%D0%B3%D0%B8%D1%82%D0%B0%D0%BB%D0%BD%D0%B0%20NFC%20%D0%92%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D0%B0%20(%D0%9F%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D0%B5%D0%BD%20%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%20%D0%B8%20%D0%9F%D0%B5%D1%87%D0%B0%D1%82)#contact" class="btn-primary">Поръчай Визитка</a>
+        <a href="tel:0876141826" class="ab-btn-ghost">📞 0876141826</a>
+      </div>
+    </section>
 
   </main>
 
@@ -365,6 +883,32 @@
     </div>
   </footer>
 
+  <div class="ab-zoom" id="abZoom" hidden>
+    <img alt="">
+    <button type="button" aria-label="Затвори">✕</button>
+  </div>
+
+  <script>
+    // Увеличаване на снимките от галериите
+    (function () {
+      var box = document.getElementById('abZoom');
+      var img = box.querySelector('img');
+      function close() { box.hidden = true; document.body.style.overflow = ''; img.removeAttribute('src'); }
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-zoom]');
+        if (b) {
+          img.src = b.dataset.zoom;
+          img.alt = (b.querySelector('img') || {}).alt || '';
+          box.hidden = false;
+          document.body.style.overflow = 'hidden';
+          return;
+        }
+        if (!box.hidden && e.target.closest('#abZoom')) close();
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
+    })();
+  </script>
+
   <!-- Cookie Consent Banner -->
   <div id="cookieConsentBanner" class="cookie-banner">
     <div class="cookie-banner-content">
@@ -381,7 +925,7 @@
 
   <script src="index.js?v=20260824"></script>
   <!-- Превод BG / EN / RO -->
-  <script src="i18n-data.js?v=20260916"></script>
+  <script src="i18n-data.js?v=20261213"></script>
   <script src="i18n.js?v=20260824"></script>
 </body>
 </html>
