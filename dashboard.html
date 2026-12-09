@@ -674,6 +674,7 @@
     </a>
     <div class="user-info">
       <span id="userName" style="font-weight: 600; font-size: 0.9rem;">Александър Петров</span>
+      <a id="hostPanelLink" href="host.html" class="btn-logout" style="display: none; color: var(--primary); border-color: var(--glass-border); text-decoration: none;">🏠 Наръчник за гости</a>
       <button class="btn-logout" onclick="handleLogout()">Изход</button>
       <div id="langSwitch"></div>
     </div>
@@ -2180,6 +2181,11 @@
     // Real Supabase data loader
     async function loadRealData(userId) {
       currentBossUserId = userId;
+
+      // Домакин с наръчник за гости — бутон към host.html (иска guides.sql)
+      supabaseClient.rpc('my_account_kind').then(({ data }) => {
+        if (data && data.has_guides) document.getElementById('hostPanelLink').style.display = 'inline-flex';
+      });
 
       // 1. Fetch profile details
       const { data: profile, error } = await supabaseClient

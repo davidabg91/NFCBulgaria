@@ -356,12 +356,14 @@
         errorBox.innerText = "Грешна парола или несъществуващ имейл адрес.";
         errorBox.style.display = 'block';
       } else {
-        // Successful login - redirect admins to admin.html, clients to dashboard.html
+        // Successful login - redirect admins to admin.html, clients to dashboard.html,
+        // домакините само с наръчник за гости (без визитка) — към host.html
         const ADMIN_EMAILS = ["office@nfcbulgaria.com", "sjv_gold@abv.bg", "demo@nfcbulgaria.com"];
         if (ADMIN_EMAILS.includes(email)) {
           window.location.href = 'admin.html';
         } else {
-          window.location.href = 'dashboard.html';
+          const { data: kind } = await supabaseClient.rpc('my_account_kind');
+          window.location.href = (kind && kind.has_guides && !kind.has_profile) ? 'host.html' : 'dashboard.html';
         }
       }
     });

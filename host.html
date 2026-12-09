@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Панел на домакина | NFC Bulgaria</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/webp" href="assets/favicon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --panel: #111827;
+      --card-bg: rgba(17, 24, 39, 0.7);
+      --field: rgba(255, 255, 255, 0.04);
+      --primary: #00f2ff;
+      --primary-glow: rgba(0, 242, 255, 0.4);
+      --secondary: #a1e8af;
+      --danger: #f87171;
+      --warn: #fbbf24;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --glass-border: rgba(0, 242, 255, 0.15);
+      --r: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', sans-serif; }
+    html { scroll-padding-top: 140px; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+    body::before {
+      content: ''; position: fixed; width: 520px; height: 520px; top: -180px; left: -180px; z-index: 0; pointer-events: none;
+      background: radial-gradient(circle, rgba(0, 242, 255, 0.16) 0%, transparent 70%);
+    }
+    a { color: var(--primary); }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+
+    /* Горна лента */
+    .topbar {
+      position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+      padding: 0.9rem clamp(1rem, 3vw, 2rem); background: rgba(11, 15, 25, 0.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.15rem; }
+    .brand img { width: 30px; height: 30px; }
+    .brand small { display: block; font-size: 0.7rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+    .topbar-spacer { flex: 1; }
+    .guide-picker { background: var(--field); color: var(--text); border: 1px solid var(--border-strong); border-radius: 10px; padding: 0.5rem 0.8rem; font-size: 0.9rem; max-width: 260px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.6rem 1.1rem; border-radius: 10px;
+      font-size: 0.9rem; font-weight: 600; border: 1px solid var(--border-strong); background: var(--field); color: var(--text);
+      text-decoration: none; transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #4facfe); border: none; color: #04111a; box-shadow: 0 0 18px rgba(0, 242, 255, 0.3); }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-danger { color: var(--danger); border-color: rgba(248, 113, 113, 0.35); }
+    .btn-danger:hover { border-color: var(--danger); }
+    .btn-sm { padding: 0.4rem 0.75rem; font-size: 0.8rem; border-radius: 8px; }
+
+    .shell { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 1.5rem clamp(1rem, 3vw, 2rem) 7rem; }
+
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .page-head h1 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; }
+    .page-head p { color: var(--text-muted); margin-top: 0.25rem; }
+    .status-pill { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; margin-left: 0.5rem; vertical-align: middle; }
+    .status-pill.live { background: rgba(161, 232, 175, 0.12); color: var(--secondary); }
+    .status-pill.draft { background: rgba(251, 191, 36, 0.12); color: var(--warn); }
+
+    .tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
+    .tab { background: none; border: none; color: var(--text-muted); font-size: 0.95rem; font-weight: 600; padding: 0.75rem 1rem; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .tab .count { display: inline-block; min-width: 1.4rem; padding: 0 0.4rem; margin-left: 0.3rem; border-radius: 999px; background: var(--primary); color: #04111a; font-size: 0.72rem; line-height: 1.4rem; text-align: center; }
+
+    /* Редактор */
+    .editor { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+    .side-nav { position: sticky; top: 140px; display: flex; flex-direction: column; gap: 0.15rem; max-height: calc(100vh - 160px); overflow-y: auto; }
+    .side-nav a { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-size: 0.88rem; }
+    .side-nav a:hover, .side-nav a.active { background: var(--field); color: var(--text); }
+    .side-nav a .off { font-size: 0.7rem; color: var(--text-muted); opacity: 0.7; }
+    .lang-bar { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding: 0.85rem 1rem; margin-bottom: 1rem; border: 1px solid var(--glass-border); border-radius: var(--r); background: rgba(0, 242, 255, 0.04); font-size: 0.9rem; }
+    .seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; }
+    .seg button { background: none; border: none; color: var(--text-muted); padding: 0.4rem 0.9rem; font-weight: 700; font-size: 0.85rem; }
+    .seg button.active { background: var(--primary); color: #04111a; }
+    .lang-bar .hint { color: var(--text-muted); font-size: 0.8rem; }
+
+    .sec { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--r); padding: 1.25rem 1.25rem 1.4rem; margin-bottom: 1rem; scroll-margin-top: 150px; }
+    .sec.disabled .sec-body { opacity: 0.45; }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+    .sec-head h2 { font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+    .sec-head p { color: var(--text-muted); font-size: 0.85rem; margin-top: 0.2rem; }
+    .switch { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: var(--text-muted); cursor: pointer; user-select: none; white-space: nowrap; }
+    .switch input { appearance: none; width: 38px; height: 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.15); position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0; }
+    .switch input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+    .switch input:checked { background: var(--primary); }
+    .switch input:checked::after { transform: translateX(16px); }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field > label, .field-label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem; }
+    .field > label .lng { font-size: 0.65rem; padding: 0.05rem 0.35rem; border-radius: 4px; background: rgba(0, 242, 255, 0.12); color: var(--primary); }
+    .field .hint { font-size: 0.74rem; color: var(--text-muted); opacity: 0.85; }
+    .field .fallback { font-size: 0.74rem; color: var(--warn); }
+    input[type=text], input[type=url], input[type=email], input[type=password], input[type=tel], textarea, select {
+      width: 100%; background: var(--field); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text);
+      padding: 0.6rem 0.75rem; font-size: 0.92rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    textarea { min-height: 84px; resize: vertical; line-height: 1.5; }
+    textarea.tall { min-height: 150px; }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0, 242, 255, 0.12); }
+    select option { background: var(--panel); }
+    .check { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: var(--text); cursor: pointer; }
+    .check input { width: 17px; height: 17px; accent-color: var(--primary); }
+
+    /* Снимки */
+    .img-field { display: flex; gap: 0.8rem; align-items: center; }
+    .img-thumb { width: 96px; height: 72px; border-radius: 10px; border: 1px dashed var(--border-strong); background: rgba(255, 255, 255, 0.03) center / cover no-repeat; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 0.7rem; overflow: hidden; }
+    .img-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .img-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .img-progress { font-size: 0.75rem; color: var(--primary); }
+    .gallery-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .gallery-item { position: relative; width: 96px; height: 72px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-strong); }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-item button { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; border: none; background: rgba(0, 0, 0, 0.7); color: #fff; font-size: 0.8rem; line-height: 1; }
+    .gallery-add { width: 96px; height: 72px; border-radius: 10px; border: 1px dashed var(--border-strong); background: none; color: var(--text-muted); font-size: 1.4rem; }
+    .gallery-add:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Списъци */
+    .list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .list-item { border: 1px solid var(--border); border-radius: 12px; background: rgba(255, 255, 255, 0.02); }
+    .list-item-head { display: flex; align-items: center; gap: 0.5rem; padding: 0.65rem 0.85rem; cursor: pointer; user-select: none; }
+    .list-item-head .num { width: 24px; height: 24px; border-radius: 50%; background: rgba(0, 242, 255, 0.12); color: var(--primary); font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .list-item-head .ttl { flex: 1; font-weight: 600; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .list-item-head .tools { display: flex; gap: 0.25rem; }
+    .icon-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); background: none; color: var(--text-muted); font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; }
+    .icon-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .icon-btn.del:hover { color: var(--danger); border-color: var(--danger); }
+    .icon-btn:disabled { opacity: 0.3; cursor: default; }
+    .list-item-body { padding: 0.2rem 0.85rem 1rem; border-top: 1px solid var(--border); }
+    .list-item-body > .grid { padding-top: 0.85rem; }
+    .list-item.collapsed .list-item-body { display: none; }
+    .list-add { align-self: flex-start; }
+    .sub-list-title { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin: 0.6rem 0 0.4rem; }
+
+    /* Лента за запис */
+    .savebar {
+      position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%) translateY(140%); z-index: 60; width: min(94vw, 720px);
+      display: flex; align-items: center; gap: 1rem; padding: 0.8rem 0.9rem 0.8rem 1.2rem; border-radius: 16px;
+      background: rgba(17, 24, 39, 0.96); border: 1px solid var(--glass-border); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .savebar.show { transform: translateX(-50%) translateY(0); }
+    .savebar .msg { flex: 1; font-size: 0.9rem; color: var(--text-muted); }
+    .savebar .msg strong { color: var(--warn); }
+
+    /* Отзиви */
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .stat { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--r); padding: 1rem 1.2rem; }
+    .stat b { display: block; font-size: 1.8rem; font-weight: 800; }
+    .stat span { color: var(--text-muted); font-size: 0.85rem; }
+    .review { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--r); padding: 1rem 1.2rem; margin-bottom: 0.75rem; }
+    .review.unread { border-color: var(--glass-border); box-shadow: inset 3px 0 0 var(--primary); }
+    .review-head { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+    .review-head .stars { color: var(--warn); letter-spacing: 0.1em; }
+    .review-head .who { font-weight: 700; }
+    .review-head .when { color: var(--text-muted); font-size: 0.8rem; }
+    .review-head .new { font-size: 0.7rem; font-weight: 700; color: #04111a; background: var(--primary); padding: 0.1rem 0.45rem; border-radius: 999px; }
+    .review-head .del { margin-left: auto; }
+    .review p { white-space: pre-wrap; line-height: 1.55; }
+    .review .imp { margin-top: 0.6rem; padding: 0.6rem 0.8rem; border-radius: 10px; background: rgba(251, 191, 36, 0.06); border: 1px solid rgba(251, 191, 36, 0.18); font-size: 0.9rem; }
+    .review .imp b { display: block; font-size: 0.75rem; color: var(--warn); margin-bottom: 0.2rem; }
+    .empty { text-align: center; padding: 3rem 1rem; color: var(--text-muted); border: 1px dashed var(--border-strong); border-radius: var(--r); }
+
+    /* Линк и QR / Акаунт */
+    .cards-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--r); padding: 1.25rem; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+    .card > p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem; line-height: 1.5; }
+    .copy-row { display: flex; gap: 0.5rem; }
+    .copy-row input { font-family: ui-monospace, monospace; font-size: 0.85rem; }
+    .qr-box { display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 12px; padding: 1rem; width: 220px; height: 220px; margin-bottom: 1rem; }
+    .qr-box canvas, .qr-box img { width: 188px !important; height: 188px !important; }
+    .form-stack { display: flex; flex-direction: column; gap: 0.8rem; }
+    .note { font-size: 0.85rem; padding: 0.7rem 0.9rem; border-radius: 10px; }
+    .note.ok { background: rgba(161, 232, 175, 0.1); color: var(--secondary); }
+    .note.err { background: rgba(248, 113, 113, 0.1); color: var(--danger); }
+
+    /* Състояния */
+    .state { min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1rem; padding: 2rem; }
+    .state h1 { font-size: 1.6rem; }
+    .state p { color: var(--text-muted); max-width: 460px; line-height: 1.6; }
+    .spinner { width: 38px; height: 38px; border-radius: 50%; border: 3px solid rgba(0, 242, 255, 0.15); border-top-color: var(--primary); animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast { position: fixed; top: 1rem; left: 50%; transform: translateX(-50%) translateY(-150%); z-index: 100; padding: 0.75rem 1.2rem; border-radius: 12px; background: var(--panel); border: 1px solid var(--glass-border); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); font-weight: 600; font-size: 0.9rem; transition: transform 0.3s; max-width: 92vw; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.err { border-color: rgba(248, 113, 113, 0.5); color: var(--danger); }
+
+    @media (max-width: 900px) {
+      .editor { grid-template-columns: 1fr; }
+      .side-nav { position: static; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; max-height: none; padding-bottom: 0.3rem; }
+      .side-nav a { white-space: nowrap; }
+      .cards-2, .stats { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .topbar { gap: 0.6rem; }
+      .guide-picker { max-width: 100%; flex: 1; }
+      .topbar .btn span.lbl { display: none; }
+      .savebar { gap: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img src="assets/favicon.webp" alt="">
+      <span>NFC Bulgaria<small>Панел на домакина</small></span>
+    </a>
+    <div class="topbar-spacer"></div>
+    <select id="guidePicker" class="guide-picker hidden" aria-label="Наръчник"></select>
+    <a id="viewBtn" class="btn hidden" href="#" target="_blank" rel="noopener">↗ <span class="lbl">Виж страницата</span></a>
+    <a id="adminBtn" class="btn hidden" href="admin.html">🛠 <span class="lbl">Админ</span></a>
+    <button id="logoutBtn" class="btn" type="button">⎋ <span class="lbl">Изход</span></button>
+  </header>
+
+  <div id="stateBox" class="state">
+    <div class="spinner"></div>
+    <p>Зареждане…</p>
+  </div>
+
+  <main id="app" class="shell hidden">
+    <div class="page-head">
+      <div>
+        <h1><span id="guideTitle"></span> <span id="statusPill" class="status-pill"></span></h1>
+        <p>Редактирайте наръчника си. Гостите виждат промените веднага след запис.</p>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="content" type="button">✏️ Съдържание</button>
+      <button class="tab" data-tab="reviews" type="button">⭐ Отзиви<span id="reviewsCount" class="count hidden"></span></button>
+      <button class="tab" data-tab="share" type="button">🔗 Линк и QR</button>
+      <button class="tab" data-tab="account" type="button">⚙️ Акаунт</button>
+    </nav>
+
+    <!-- Съдържание -->
+    <section id="tab-content">
+      <div class="editor">
+        <nav class="side-nav" id="sideNav"></nav>
+        <div>
+          <div class="lang-bar">
+            <span>Редактирате текстовете на:</span>
+            <div class="seg" id="editLang"></div>
+            <span class="hint">Имената, телефоните, линковете и снимките са общи за всички езици.</span>
+          </div>
+          <div id="sections"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Отзиви -->
+    <section id="tab-reviews" class="hidden">
+      <div class="stats">
+        <div class="stat"><b id="statCount">0</b><span>отзива общо</span></div>
+        <div class="stat"><b id="statAvg">—</b><span>средна оценка</span></div>
+        <div class="stat"><b id="statMonth">0</b><span>през последните 30 дни</span></div>
+      </div>
+      <div id="reviewsList"></div>
+    </section>
+
+    <!-- Линк и QR -->
+    <section id="tab-share" class="hidden">
+      <div class="cards-2">
+        <div class="card">
+          <h3>Линк към наръчника</h3>
+          <p>Този линк е записан в NFC стойките. Можете да го пратите на гостите и в съобщение преди настаняване.</p>
+          <div class="copy-row">
+            <input type="text" id="shareUrl" readonly>
+            <button class="btn" id="copyUrl" type="button">Копирай</button>
+          </div>
+          <div class="copy-row" style="margin-top: 0.75rem;">
+            <a class="btn" id="openUrl" href="#" target="_blank" rel="noopener">↗ Отвори</a>
+            <a class="btn" id="openUrlEn" href="#" target="_blank" rel="noopener">↗ Отвори на английски</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>QR код</h3>
+          <p>За печат на стойка, в рамка или в съобщение към госта.</p>
+          <div class="qr-box" id="qrBox"></div>
+          <button class="btn" id="qrDownload" type="button">⬇ Свали QR (PNG)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Акаунт -->
+    <section id="tab-account" class="hidden">
+      <div class="cards-2">
+        <div class="card">
+          <h3>Смяна на парола</h3>
+          <p>Използвайте поне 8 знака.</p>
+          <form class="form-stack" id="pwForm">
+            <div class="field"><label for="pw1">Нова парола</label><input type="password" id="pw1" autocomplete="new-password" minlength="8" required></div>
+            <div class="field"><label for="pw2">Повторете паролата</label><input type="password" id="pw2" autocomplete="new-password" minlength="8" required></div>
+            <button class="btn btn-primary" type="submit">Смени паролата</button>
+            <div id="pwNote" class="note hidden"></div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Имейл за вход</h3>
+          <p>Влизате с <b id="currentEmail"></b>. При смяна ще получите писмо за потвърждение на новия адрес.</p>
+          <form class="form-stack" id="emailForm">
+            <div class="field"><label for="newEmail">Нов имейл</label><input type="email" id="newEmail" autocomplete="email" required></div>
+            <button class="btn" type="submit">Смени имейла</button>
+            <div id="emailNote" class="note hidden"></div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Нужда от помощ?</h3>
+          <p>Ако искате нов дизайн на стойките, още стойки или промяна, която не намирате тук, пишете ни.</p>
+          <div class="copy-row">
+            <a class="btn" href="tel:+359876141826">📞 0876 141 826</a>
+            <a class="btn" href="mailto:office@nfcbulgaria.com">✉️ office@nfcbulgaria.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="savebar" id="saveBar" role="status">
+    <div class="msg" id="saveMsg"><strong>Незапазени промени</strong></div>
+    <button class="btn" id="discardBtn" type="button">Отказ</button>
+    <button class="btn btn-primary" id="saveBtn" type="button">Запази</button>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <input type="file" id="filePicker" accept="image/*" class="hidden">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="guide/host.js?v=1"></script>
+</body>
+</html>

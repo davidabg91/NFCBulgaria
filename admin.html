@@ -598,6 +598,7 @@
       <button class="tab" data-tab="companies">🏢 Фирми и екипи</button>
       <button class="tab" data-tab="leads">📥 Събрани контакти</button>
       <button class="tab" data-tab="signorders">🪧 Поръчки табели <span id="signOrdersNew"></span></button>
+      <button class="tab" data-tab="guides">🏠 Наръчници <span id="guidesNew"></span></button>
       <button class="tab" data-tab="payments">💳 Плащания</button>
       <button class="tab" data-tab="activity">🕓 Кой какво променя</button>
       <button class="tab" data-tab="manage">⚙️ Управление</button>
@@ -824,6 +825,64 @@
               </tr>
             </thead>
             <tbody id="signOrdersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ НАРЪЧНИЦИ ЗА ГОСТИ ============ -->
+    <section class="panel" id="panel-guides">
+      <div class="section-head">
+        <div>
+          <h2>Наръчници за гости</h2>
+          <p>Страниците за Airbnb апартаменти (guide.html). Домакинът влиза през „Вход“ и си ги редактира от host.html. Новите започват като копие на демото и са чернови, докато не ги публикувате.</p>
+        </div>
+        <button class="btn-ghost" onclick="loadGuides()">↻ Обнови</button>
+      </div>
+
+      <div class="dash-card" style="margin-bottom:1rem">
+        <h3 class="card-title">🆕 Нов наръчник</h3>
+        <p class="card-hint">Ако няма акаунт с този имейл, създава го с паролата отдолу (или генерира парола). Ако има — само му дава наръчника.</p>
+        <form id="createGuideForm" onsubmit="handleCreateGuide(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.75rem;align-items:end">
+          <div class="form-group" style="margin:0">
+            <label for="guideSlug">Адрес (латиница)</label>
+            <input type="text" id="guideSlug" class="form-input" placeholder="apartament-sofia" required pattern="[a-z0-9][a-z0-9\-]{1,58}[a-z0-9]">
+          </div>
+          <div class="form-group" style="margin:0">
+            <label for="guideTitle">Име на имота</label>
+            <input type="text" id="guideTitle" class="form-input" placeholder="Апартамент Витоша" required>
+          </div>
+          <div class="form-group" style="margin:0">
+            <label for="guideEmail">Имейл на домакина</label>
+            <input type="email" id="guideEmail" class="form-input" placeholder="host@gmail.com" autocomplete="off">
+          </div>
+          <div class="form-group" style="margin:0">
+            <label for="guidePassword">Парола (по желание)</label>
+            <input type="text" id="guidePassword" class="form-input" placeholder="празно = генерирана" autocomplete="off">
+          </div>
+          <div class="form-group" style="margin:0">
+            <label for="guideTemplate">Шаблон</label>
+            <select id="guideTemplate" class="form-input"><option value="demo">Демо (ДИ Център)</option></select>
+          </div>
+          <button type="submit" class="btn-create" id="createGuideBtn" style="margin:0">Създай наръчник</button>
+        </form>
+        <div id="createGuideResult" style="display:none;margin-top:1rem;padding:0.9rem 1rem;border-radius:10px;background:rgba(161,232,175,0.08);border:1px solid rgba(161,232,175,0.3);white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:0.85rem"></div>
+      </div>
+
+      <div class="dash-card" style="padding:1rem">
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Наръчник</th>
+                <th>Домакин</th>
+                <th>Отзиви</th>
+                <th>Промяна</th>
+                <th>Статус</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="guidesTableBody"></tbody>
           </table>
         </div>
       </div>
@@ -1243,6 +1302,7 @@
       await loadProfilesList();   // основното — работи винаги
       await loadInsights();       // разширеното — иска admin-insights.sql
       await loadSignOrders();     // поръчки на табели — иска sign-orders.sql
+      await loadGuides();         // наръчници за гости — иска guides.sql
     }
 
     // ---------------------------------------------------------------
@@ -1999,6 +2059,141 @@
       const fresh = signOrdersRows.filter(o => o.status === 'new').length;
       document.getElementById('signOrdersNew').innerHTML =
         fresh ? `<span class="badge badge-warn">${fresh}</span>` : '';
+    }
+
+    // ---------------------------------------------------------------
+    // Наръчници за гости (guides.sql + edge функция guide-admin)
+    // ---------------------------------------------------------------
+    let guidesRows = [];
+
+    async function loadGuides() {
+      const { data, error } = await supabaseClient.rpc('admin_list_guides');
+      guidesRows = error ? [] : (data || []);
+      const unread = guidesRows.reduce((s, g) => s + Number(g.reviews_unread || 0), 0);
+      document.getElementById('guidesNew').innerHTML = unread ? `<span class="badge badge-warn">${unread}</span>` : '';
+      const tpl = document.getElementById('guideTemplate');
+      const chosen = tpl.value || 'demo';
+      tpl.innerHTML = guidesRows.map(g =>
+        `<option value="${escapeHtml(g.slug)}">${g.is_demo ? 'Демо — ' : ''}${escapeHtml(g.title || g.slug)}</option>`).join('')
+        || '<option value="demo">Демо</option>';
+      tpl.value = guidesRows.some(g => g.slug === chosen) ? chosen : 'demo';
+      renderGuidesTable();
+    }
+
+    function renderGuidesTable() {
+      const tbody = document.getElementById('guidesTableBody');
+      if (!guidesRows.length) {
+        tbody.innerHTML = emptyRow(6, 'Още няма наръчници.');
+        return;
+      }
+      tbody.innerHTML = guidesRows.map(g => {
+        const url = `guide.html?g=${encodeURIComponent(g.slug)}`;
+        return `
+        <tr>
+          <td>
+            <strong>${escapeHtml(g.title || g.slug)}</strong>${g.is_demo ? ' <span class="badge">демо</span>' : ''}<br>
+            <a class="btn-action" href="${url}" target="_blank" rel="noopener">/${escapeHtml(g.slug)} ↗</a>
+            ${g.has_calendar ? '<span class="muted" title="Има свързан календар от Airbnb">📅</span>' : ''}
+          </td>
+          <td>${g.owner_email
+            ? `${escapeHtml(g.owner_email)}<br><button class="btn-action" onclick="setGuidePassword('${escapeHtml(g.owner_email)}')">🔑 Нова парола</button>`
+            : '<span class="muted">без домакин</span>'}
+            <button class="btn-action" onclick="setGuideOwner('${g.id}', '${escapeHtml(g.owner_email || '')}')">✎ смени</button>
+          </td>
+          <td style="white-space:nowrap">${Number(g.reviews_total || 0)}${g.rating_avg ? ` · ${Number(g.rating_avg).toFixed(2)} ★` : ''}
+            ${Number(g.reviews_unread) ? `<br><span class="badge badge-warn">${g.reviews_unread} нови</span>` : ''}</td>
+          <td class="muted" style="white-space:nowrap">${fmtDateTime(g.updated_at)}</td>
+          <td>
+            <label style="display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer;white-space:nowrap">
+              <input type="checkbox" ${g.is_published ? 'checked' : ''} onchange="setGuidePublished('${g.id}', this.checked)">
+              ${g.is_published ? '🟢 Публикуван' : '🟡 Чернова'}
+            </label>
+          </td>
+          <td style="white-space:nowrap">
+            <a class="btn-action" href="host.html?id=${g.id}">✏️ Редактирай</a>
+            ${g.is_demo ? '' : `<button class="btn-action" style="color:#ff6b6b" onclick="deleteGuide('${g.id}', '${escapeHtml(g.slug)}')">🗑</button>`}
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    async function guideAdminCall(body) {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/guide-admin`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}`, apikey: SUPABASE_KEY },
+        body: JSON.stringify(body)
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(out.error || `Грешка ${res.status}`);
+      return out;
+    }
+
+    async function handleCreateGuide(e) {
+      e.preventDefault();
+      const btn = document.getElementById('createGuideBtn');
+      const box = document.getElementById('createGuideResult');
+      const slug = document.getElementById('guideSlug').value.trim().toLowerCase();
+      const email = document.getElementById('guideEmail').value.trim();
+      btn.disabled = true;
+      btn.textContent = 'Създаване…';
+      try {
+        const out = await guideAdminCall({
+          action: 'create', slug,
+          title: document.getElementById('guideTitle').value.trim(),
+          email,
+          password: document.getElementById('guidePassword').value.trim(),
+          template: document.getElementById('guideTemplate').value
+        });
+        const lines = [
+          `✅ Наръчникът е създаден (чернова).`,
+          `Линк: https://nfcbulgaria.com/guide.html?g=${out.slug}`,
+          email ? `Вход: https://nfcbulgaria.com/login.html` : 'Без домакин — добавете по-късно от „✎ смени“.',
+          email ? `Имейл: ${email}` : '',
+          out.account_created ? `Парола: ${out.password}  ← запишете я, няма да се покаже отново` : (email ? 'Акаунтът вече съществуваше — паролата не е сменена.' : '')
+        ].filter(Boolean);
+        box.textContent = lines.join('\n');
+        box.style.display = 'block';
+        document.getElementById('createGuideForm').reset();
+        await loadGuides();
+      } catch (err) {
+        alert('Наръчникът не е създаден: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Създай наръчник';
+      }
+    }
+
+    async function setGuidePublished(id, published) {
+      const { error } = await supabaseClient.rpc('admin_set_guide_published', { p_id: id, p_published: published });
+      if (error) alert('Не се запази: ' + error.message);
+      await loadGuides();
+    }
+
+    async function setGuideOwner(id, currentEmail) {
+      const email = prompt('Имейл на домакина (акаунтът трябва да съществува; празно = без домакин):', currentEmail || '');
+      if (email === null) return;
+      const { error } = await supabaseClient.rpc('admin_set_guide_owner', { p_id: id, p_email: email.trim() });
+      if (error) { alert(error.message); return; }
+      await loadGuides();
+    }
+
+    async function setGuidePassword(email) {
+      const password = prompt(`Нова парола за ${email} (поне 8 знака):`);
+      if (!password) return;
+      try {
+        await guideAdminCall({ action: 'set_password', email, password: password.trim() });
+        alert('Паролата е сменена ✓');
+      } catch (err) {
+        alert('Паролата не е сменена: ' + err.message);
+      }
+    }
+
+    async function deleteGuide(id, slug) {
+      if (prompt(`Наръчникът и отзивите му ще се изтрият завинаги. Напишете „${slug}“ за потвърждение:`) !== slug) return;
+      const { error } = await supabaseClient.rpc('admin_delete_guide', { p_id: id });
+      if (error) { alert(error.message); return; }
+      await loadGuides();
     }
 
     function exportLeadsCsv() {

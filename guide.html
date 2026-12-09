@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дигитален наръчник за гости — NFC Bulgaria</title>
+    <meta name="description" content="Дигитален наръчник за гости: Wi-Fi, настаняване, правила на дома, препоръки и контакт с домакина.">
+    <!-- Страниците на домакините съдържат пароли за Wi-Fi и инструкции за ключовете -->
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#f6f1e8">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/webp" href="assets/favicon.webp">
+
+    <link rel="stylesheet" href="guide/guide.css?v=1">
+    <script>
+      // Включва въвеждащата анимация. Ако motion.js не дойде, страницата остава обикновена.
+      document.documentElement.classList.add('lx-js');
+      setTimeout(function () {
+        if (!document.body.classList.contains('lx-ready')) document.documentElement.classList.remove('lx-js');
+      }, 8000);
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/lucide@1.77.0/dist/umd/lucide.min.js"></script>
+    <script defer src="guide/guide.js?v=1"></script>
+</head>
+<body class="light-theme">
+    <div class="lx-loader" aria-hidden="true">
+        <div class="lx-loader-inner">
+            <span class="lx-loader-mark" id="loader-mark"></span>
+            <span class="lx-loader-line"></span>
+            <span class="lx-loader-word" id="loader-word"></span>
+        </div>
+    </div>
+    <div class="lx-progress" aria-hidden="true"></div>
+
+    <div id="guide-draft-bar" class="guide-draft-bar hidden-new" role="status"></div>
+
+    <header class="main-header">
+        <div class="header-inner">
+            <a href="#home" class="logo" id="header-logo"></a>
+            <nav class="main-nav" id="main-nav"></nav>
+            <div class="lang-switcher" id="lang-switcher"></div>
+        </div>
+    </header>
+
+    <main id="guide-main"></main>
+
+    <div id="guide-missing" class="guide-missing hidden-new">
+        <div class="guide-missing-inner">
+            <span class="guide-missing-mark">404</span>
+            <h1>Наръчникът не е намерен</h1>
+            <p>Проверете линка или се свържете с домакина си.</p>
+            <a class="btn btn-action" href="https://nfcbulgaria.com/">NFC Bulgaria</a>
+        </div>
+    </div>
+
+    <!-- Бакшиш -->
+    <div id="tip-modal" class="modal-blur hidden-new">
+        <div class="modal-card tip-modal-card">
+            <div class="luxury-glow-modal"></div>
+            <button class="modal-close" data-close="tip-modal" aria-label="Затвори">&times;</button>
+            <div class="modal-head">
+                <i data-lucide="party-popper" class="head-icon animate-pulse-slow"></i>
+                <h3 data-tk="tip.title"></h3>
+                <p data-tk="tip.text"></p>
+            </div>
+            <div class="modal-links" id="tip-links"></div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-inner">
+            <div class="footer-logo" id="footer-logo"></div>
+            <p class="footer-tagline" data-tk="hero.tagline"></p>
+            <div class="footer-rule"></div>
+            <div class="f-socials" id="footer-socials"></div>
+            <a href="https://nfcbulgaria.com/#airbnb" target="_blank" rel="noopener" class="nfc-promo">
+                <span class="nfc-promo-icon"><i data-lucide="nfc"></i></span>
+                <span class="nfc-promo-text">
+                    <strong data-ui="promo-title">Искате такъв наръчник за вашия имот?</strong>
+                    <span data-ui="promo-text">NFC стойки и дигитален наръчник за гости от NFC Bulgaria</span>
+                </span>
+                <span class="nfc-promo-cta"><span data-ui="promo-cta">Свържете се</span> <i data-lucide="arrow-up-right"></i></span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Забележителност -->
+    <div id="discovery-modal" class="modal-blur hidden-new">
+        <button class="modal-close" data-close="discovery-modal" aria-label="Затвори">&times;</button>
+        <div class="modal-card wide">
+            <div id="discovery-content-loader" class="loader-container">
+                <div class="loader"></div>
+            </div>
+            <div id="discovery-real-content" class="hidden-new">
+                <div class="discovery-hero">
+                    <img id="discovery-modal-img" src="" alt="">
+                    <div class="discovery-hero-overlay">
+                        <h2 id="discovery-modal-title"></h2>
+                    </div>
+                </div>
+                <div class="discovery-details-grid">
+                    <div class="discovery-main-info">
+                        <div class="info-tag" id="discovery-wiki-tag">
+                            <i data-lucide="info"></i>
+                            <span data-ui="wiki-info">Информация от Wikipedia</span>
+                        </div>
+                        <div id="discovery-modal-description" class="wiki-summary"></div>
+                        <div class="discovery-actions">
+                            <a id="discovery-wiki-link" href="#" target="_blank" rel="noopener" class="btn btn-wiki">
+                                <i data-lucide="external-link"></i>
+                                <span data-ui="read-on-wiki">Прочети в Wikipedia</span>
+                            </a>
+                            <a id="discovery-maps-link" href="#" target="_blank" rel="noopener" class="btn btn-maps">
+                                <i data-lucide="map"></i>
+                                <span data-ui="view-on-maps">Виж в Google Maps</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Галерия -->
+    <div id="gallery-modal" class="modal-blur hidden-new">
+        <div class="modal-card wide gallery-modal-card">
+            <button class="modal-close" data-close="gallery-modal" aria-label="Затвори">&times;</button>
+            <div class="gallery-container">
+                <button class="gallery-nav prev" data-gallery-step="-1" aria-label="Предишна"><i data-lucide="chevron-left"></i></button>
+                <div class="gallery-main">
+                    <img id="gallery-img" src="" alt="">
+                </div>
+                <button class="gallery-nav next" data-gallery-step="1" aria-label="Следваща"><i data-lucide="chevron-right"></i></button>
+            </div>
+            <div class="gallery-counter"><span id="gallery-current">1</span> / <span id="gallery-total">1</span></div>
+            <div class="gallery-info">
+                <h3 id="gallery-title"></h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Сейф -->
+    <div id="safe-modal" class="modal-blur hidden-new">
+        <div class="modal-card wide">
+            <button class="modal-close" data-close="safe-modal" aria-label="Затвори">&times;</button>
+            <div class="modal-head">
+                <i data-lucide="key"></i>
+                <h3 data-tk="safe.title"></h3>
+                <p data-tk="safe.text"></p>
+            </div>
+            <div class="safe-guide-container">
+                <p class="safe-zoom-hint" id="safe-zoom-hint">
+                    <i data-lucide="zoom-in" style="width: 16px;"></i> <span id="safe-zoom-text" data-ui="safe-zoom-in">Кликни върху снимката за мащабиране</span>
+                </p>
+                <div class="safe-img-wrapper" id="safe-img-wrapper">
+                    <img id="safe-modal-img" data-tk-src="safe.image" src="" alt="" class="safe-modal-img">
+                </div>
+            </div>
+            <div class="safe-notice safe-notice-modal" id="safe-modal-notice">
+                <i data-lucide="info"></i>
+                <span data-tk="safe.notice"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Телевизор -->
+    <div class="modal-blur hidden-new" id="remote-modal">
+        <div class="modal-card wide">
+            <button class="modal-close" data-close="remote-modal" aria-label="Затвори">&times;</button>
+            <div class="modal-head">
+                <i data-lucide="tv"></i>
+                <h3 data-tk="tv.title"></h3>
+                <p data-tk="tv.text"></p>
+            </div>
+            <div class="remote-guide-container" id="remote-image-block">
+                <p class="safe-zoom-hint">
+                    <i data-lucide="maximize" style="width: 16px;"></i> <span data-ui="click-full">Кликни върху снимката за цял екран</span>
+                </p>
+                <a class="remote-img-wrapper" id="remote-img-link" href="#" target="_blank" rel="noopener">
+                    <img id="remote-img" src="" alt="" class="remote-img" style="min-width: auto;">
+                </a>
+            </div>
+            <div class="video-section" id="remote-video-block">
+                <h4 data-ui="video-h4">Видео Урок</h4>
+                <div class="video-wrapper" id="remote-video"></div>
+            </div>
+        </div>
+    </div>
+
+    <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+        <defs>
+            <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#ff0844;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#ffb199;stop-opacity:1" />
+            </linearGradient>
+            <radialGradient id="heartHighlight" cx="30%" cy="30%" r="50%" fx="30%" fy="30%">
+                <stop offset="0%" style="stop-color:white;stop-opacity:0.6" />
+                <stop offset="100%" style="stop-color:white;stop-opacity:0" />
+            </radialGradient>
+        </defs>
+    </svg>
+
+    <button class="tip-btn designer-heart hidden-new" id="tip-btn" aria-label="Бакшиш">
+        <div class="heart-container">
+            <svg viewBox="0 0 24 24" class="heart-svg">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" style="fill: url(#heartGradient);"/>
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" style="fill: url(#heartHighlight); opacity: 0.8;"/>
+            </svg>
+            <span class="tip-text">TIP</span>
+        </div>
+    </button>
+
+    <script type="module">
+      import { balloons } from 'https://cdn.jsdelivr.net/npm/balloons-js@0.0.3/dist/index.esm.js';
+      document.getElementById('tip-btn').addEventListener('click', () => balloons());
+    </script>
+</body>
+</html>
