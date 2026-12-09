@@ -1894,6 +1894,13 @@ footer {
       .clients-title { font-size: 1.05rem; margin-bottom: 1.3rem; }
       .client-logo { width: 138px; height: 70px; margin: 0 0.4rem; }
       .clients-track { animation-duration: 32s; }
+      /* На телефон лентата минава от край до край на екрана, без избледняване */
+      .clients-viewport {
+        margin-left: calc(50% - 50vw);
+        margin-right: calc(50% - 50vw);
+        -webkit-mask-image: none;
+                mask-image: none;
+      }
     }
 
 /* =====================================================================
@@ -1971,6 +1978,8 @@ footer {
 /* ===== Нова подредба на началната страница (hp-) ===== */
 .hp-section { margin-bottom: 7rem; }
 .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+/* Когато героят е центриран (под 1150px), и бутоните са по средата */
+@media (max-width: 1150px) { .hero-btns { justify-content: center; } }
 .hero-content h1 { font-size: clamp(2.1rem, 3.6vw, 3.3rem); line-height: 1.12; }
 @media (max-width: 700px) { .hero-content h1 { font-size: 2rem; } }
 .hero-btns .ghost { background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: #fff; box-shadow: none; }
