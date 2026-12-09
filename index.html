@@ -1926,43 +1926,145 @@ footer {
 .site-lang[hidden] { display: none; }
   
 
-/* Менюто има 10 точки — между логото и първата оставяме въздух, а на
-   по-тесни лаптопи го сгъстяваме. Под 1300px не се побира заедно с
-   бутоните „Вход“ и „Поръчай“, затова там се показва менюто-хамбургер
-   (същото като под 1150px, но без да се пипа подредбата на страницата). */
-@media (min-width: 1301px) {
-  .nav-links { margin: 0 0.9rem; }
-}
-
-@media (min-width: 1151px) and (max-width: 1480px) {
-  .nav-links { gap: 0.55rem; }
-  .nav-links a { font-size: 0.76rem; }
-  .nav-content > div:last-child { margin-left: 0.6rem !important; }
-  .nav-content .nav-cta-desktop { padding: 0.45rem 1rem !important; font-size: 0.85rem !important; }
-}
-
-@media (min-width: 1151px) and (max-width: 1300px) {
-  .menu-toggle { display: flex; margin-left: auto; }
-  .nav-links {
-    position: fixed;
-    top: 0;
-    right: -100%;
-    width: 70%;
-    height: 100vh;
-    margin: 0;
-    gap: 1rem;
-    background: rgba(15, 23, 42, 0.95);
-    backdrop-filter: blur(20px);
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    z-index: 1000;
+/* Меню: между логото и първата точка оставяме въздух, а продуктите са
+   събрани в падащо меню „Продукти“ (на телефон се показват отворени). */
+@media (min-width: 1151px) {
+  .nav-links { margin: 0 1rem; gap: 1.4rem; }
+  .nav-links a { font-size: 0.86rem; }
+  .nav-links .has-sub { position: relative; }
+  .nav-links .nav-caret { font-size: 0.7em; margin-left: 0.2rem; opacity: 0.8; }
+  .nav-links .nav-sub {
+    position: absolute;
+    top: 100%;
+    left: -1rem;
+    min-width: 230px;
+    margin-top: 0.9rem;
+    padding: 0.5rem;
+    list-style: none;
+    background: rgba(15, 23, 42, 0.97);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    z-index: 1100;
   }
-  .nav-links.active { right: 0; }
-  .nav-links a { font-size: 0.95rem; }
-  .nav-cta-desktop { display: none !important; }
-  .mobile-only { display: block !important; }
+  /* невидим мост, за да не се затваря менюто между бутона и списъка */
+  .nav-links .nav-sub::before { content: ""; position: absolute; left: 0; right: 0; top: -1rem; height: 1rem; }
+  .nav-links .has-sub:hover .nav-sub,
+  .nav-links .has-sub:focus-within .nav-sub { opacity: 1; visibility: visible; transform: none; }
+  .nav-links .nav-sub a { display: block; padding: 0.6rem 0.8rem; border-radius: 9px; font-size: 0.88rem; }
+  .nav-links .nav-sub a:hover { background: rgba(161, 232, 175, 0.08); color: var(--text); }
+}
+
+@media (max-width: 1150px) {
+  .nav-links { overflow-y: auto; padding: 5rem 0 2rem; justify-content: flex-start !important; }
+  .nav-links .has-sub { text-align: center; }
+  .nav-links .nav-caret { display: none; }
+  .nav-links .nav-sub { list-style: none; margin: 0.8rem 0 0.2rem; display: grid; gap: 0.7rem; }
+  .nav-links .nav-sub a { font-size: 0.92rem; opacity: 0.8; }
+}
+
+/* ===== Нова подредба на началната страница (hp-) ===== */
+.hp-section { margin-bottom: 7rem; }
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-content h1 { font-size: clamp(2.1rem, 3.6vw, 3.3rem); line-height: 1.12; }
+@media (max-width: 700px) { .hero-content h1 { font-size: 2rem; } }
+.hero-btns .ghost { background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: #fff; box-shadow: none; }
+
+.hp-prods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+.hp-prod {
+  display: flex; flex-direction: column;
+  background: var(--glass, rgba(255,255,255,0.03));
+  border: 1px solid var(--glass-border);
+  border-radius: 20px; overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.hp-prod:hover { transform: translateY(-4px); border-color: rgba(161, 232, 175, 0.45); box-shadow: 0 20px 40px rgba(0,0,0,0.35); }
+.hp-prod-media { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #0b101e; }
+.hp-prod-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+.hp-prod:hover .hp-prod-media img { transform: scale(1.04); }
+.hp-prod-media.is-logo { display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, rgba(255,90,95,0.18), #0b101e 70%); }
+.hp-prod-media.is-logo img { width: 52%; height: auto; border-radius: 18px; }
+.hp-prod-body { display: flex; flex-direction: column; flex: 1; padding: 1.4rem 1.4rem 1.5rem; }
+.hp-prod-body h3 { font-size: 1.2rem; margin-bottom: 0.6rem; line-height: 1.25; }
+.hp-prod-body p { color: var(--text-muted); font-size: 0.93rem; line-height: 1.6; }
+.hp-prod-price { margin-top: 0.9rem; font-family: var(--font-mono); font-size: 0.85rem !important; color: var(--text-muted); }
+.hp-prod-price strong { color: var(--primary); font-size: 1.05rem; }
+.hp-prod-links { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: auto; padding-top: 1.2rem; }
+.hp-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.6rem 1.05rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+  text-decoration: none; color: #0b101e; background: var(--primary);
+  border: 1px solid var(--primary); transition: all 0.25s ease;
+}
+.hp-btn:hover { filter: brightness(1.08); box-shadow: 0 0 18px rgba(161, 232, 175, 0.35); }
+.hp-btn.ghost { background: rgba(255,255,255,0.04); color: #fff; border-color: var(--glass-border); }
+.hp-btn.ghost:hover { border-color: var(--primary); box-shadow: none; }
+
+.tour-block { text-align: center; }
+.tour-block > h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 0.6rem; }
+.tour-block > p { color: var(--text-muted); max-width: 640px; margin: 0 auto 1.8rem; line-height: 1.6; }
+.tour-frame {
+  width: 100%; max-width: 1000px; margin: 0 auto; aspect-ratio: 16 / 10;
+  border-radius: 22px; overflow: hidden; border: 1px solid var(--glass-border);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 40px rgba(0, 242, 255, 0.08);
+  background: #070a12;
+}
+.tour-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.tour-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 2rem; }
+
+.hp-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+.hp-step { padding: 1.8rem; border: 1px solid var(--glass-border); border-radius: 20px; background: rgba(255,255,255,0.025); }
+.hp-step-num { display: inline-block; font-family: var(--font-mono); font-weight: 800; font-size: 0.9rem; color: #0b101e; background: linear-gradient(135deg, var(--primary), #00f2ff); padding: 0.3rem 0.7rem; border-radius: 999px; margin-bottom: 1rem; }
+.hp-step h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.hp-step p { color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; }
+.hp-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 2rem; }
+.hp-facts span { padding: 0.6rem 1.1rem; border: 1px solid var(--glass-border); border-radius: 999px; color: var(--text-muted); font-size: 0.9rem; background: rgba(255,255,255,0.02); }
+
+.hp-reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+.hp-stars { color: var(--primary); font-size: 1.2rem; margin-bottom: 0.5rem; }
+.hp-quote { font-style: italic; }
+.hp-author { margin-top: 1rem; font-weight: 700; color: var(--primary); }
+
+.hp-prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+.hp-price { padding: 1.8rem; border: 1px solid var(--glass-border); border-radius: 20px; background: rgba(255,255,255,0.025); }
+.hp-price h3 { font-size: 1.25rem; color: var(--primary); margin-bottom: 0.3rem; }
+.hp-price-sub { color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; margin-bottom: 1.1rem; min-height: 2.6em; }
+.hp-price ul { list-style: none; display: grid; gap: 0.5rem; }
+.hp-price li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; padding: 0.75rem 0.9rem; border-radius: 12px; background: rgba(255,255,255,0.03); }
+.hp-price li span { color: var(--text-muted); font-size: 0.92rem; }
+.hp-price li em { display: block; font-style: normal; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); margin-top: 0.15rem; }
+.hp-price li strong { color: #fff; font-size: 1.1rem; white-space: nowrap; }
+.hp-price li strong small { color: var(--text-muted); font-weight: 400; font-size: 0.75rem; }
+.hp-price li strong a { color: var(--primary); text-decoration: none; font-size: 0.92rem; }
+.hp-price li.is-best { border: 1px solid var(--primary); background: rgba(161, 232, 175, 0.07); }
+
+.hp-faq { max-width: 820px; margin: 0 auto; display: grid; gap: 0.8rem; }
+.hp-faq details { border: 1px solid var(--glass-border); border-radius: 16px; background: rgba(255,255,255,0.025); padding: 0 1.3rem; }
+.hp-faq summary { cursor: pointer; list-style: none; padding: 1.1rem 0; font-weight: 700; display: flex; justify-content: space-between; gap: 1rem; }
+.hp-faq summary::-webkit-details-marker { display: none; }
+.hp-faq summary::after { content: "+"; color: var(--primary); font-size: 1.3rem; line-height: 1; transition: transform 0.2s ease; }
+.hp-faq details[open] summary::after { transform: rotate(45deg); }
+.hp-faq details p { color: var(--text-muted); line-height: 1.65; padding-bottom: 1.1rem; }
+.hp-faq-more { text-align: center; margin-top: 1.5rem; }
+.hp-faq-more a { color: var(--primary); text-decoration: none; font-weight: 700; }
+
+.footer-partner { margin-top: 0.8rem; font-size: 0.9rem; opacity: 0.85; }
+.footer-partner a { color: var(--primary); text-decoration: none; }
+
+@media (max-width: 1000px) {
+  .hp-prods, .hp-prices { grid-template-columns: repeat(2, 1fr); }
+  .hp-steps, .hp-reviews { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .hp-section { margin-bottom: 4.5rem; }
+  .hp-prods, .hp-prices { grid-template-columns: 1fr; }
+  .tour-frame { aspect-ratio: 9 / 16; max-height: 86vh; max-width: calc(86vh * 9 / 16); border-radius: 18px; }
+  .hp-price-sub { min-height: 0; }
 }
   </style>
 </head>
@@ -1985,15 +2087,21 @@ footer {
         NFC<span>Bulgaria</span>
       </div>
       <ul class="nav-links">
-        <li><a href="#home">Начало</a></li>
-        <li><a href="#features">Възможности</a></li>
-        <li><a href="#digital-cards">Дигитални Визитки</a></li>
-        <li><a href="#digital-profiles-showcase">Дигитални Профили</a></li>
-        <li><a href="video-pokani.html">Видео Покани</a></li>
-        <li><a href="#airbnb">Airbnb наръчник</a></li>
-        <li><a href="#business-signs">NFC и QR Табели</a></li>
-        <li><a href="#basic-models">Модели</a></li>
+        <li class="has-sub">
+          <a href="#features" aria-haspopup="true">Продукти<span class="nav-caret">▾</span></a>
+          <ul class="nav-sub">
+            <li><a href="#digital-cards">NFC визитки</a></li>
+            <li><a href="digital-cards.html">Дигитални профили</a></li>
+            <li><a href="modeli-razmeri.html">Табели за Google отзиви</a></li>
+            <li><a href="airbnb.html">Airbnb наръчник</a></li>
+            <li><a href="video-pokani.html">Видео покани</a></li>
+            <li><a href="#stickers">NFC стикери</a></li>
+          </ul>
+        </li>
+        <li><a href="#kak-raboti">Как работи</a></li>
         <li><a href="#pricing">Цени</a></li>
+        <li><a href="#reviews">Отзиви</a></li>
+        <li><a href="faq.html">Въпроси и отговори</a></li>
         <li><a href="#contact">Контакт</a></li>
         <li class="mobile-only"><a href="login.html" style="color: var(--secondary); font-weight: 700;">Вход в Панел</a></li>
         <li class="mobile-only"><a href="#contact" class="btn-primary" style="margin-top: 1rem;">Поръчай</a></li>
@@ -2017,10 +2125,11 @@ footer {
 
   <header class="hero container" id="home">
     <div class="hero-content">
-      <h1>Вашата Дигитална <span class="gradient-text">NFC</span> Идентичност в Една Карта</h1>
-      <p>Ние сме специалисти в кодирането и персонализирането на NFC карти. От дигитални визитки до сложни абонаментни системи, ние предлагаме най-добрите цени и пълно съдействие.</p>
+      <h1><span class="gradient-text">NFC</span> визитки, табели за отзиви и умни решения за бизнеса</h1>
+      <p>Изработваме и кодираме NFC визитки, табели за Google отзиви, Airbnb наръчници и видео покани — с Ваш дизайн, безплатно кодиране и доставка в цяла България.</p>
       <div class="hero-btns">
-        <a href="#features" class="btn-primary">Разгледай Възможностите</a>
+        <a href="#features" class="btn-primary">Виж Продуктите</a>
+        <a href="#contact" class="btn-primary ghost">Поискай Оферта</a>
       </div>
     </div>
     <div class="hero-image-container">
@@ -2091,377 +2200,106 @@ footer {
     </div>
   </section>
 
-  <section id="features" class="container">
+  <!-- Какво правим: всяка услуга накратко + връзка към собствената й страница.
+       id-тата на картите пазят старите котви (index.html#digital-cards и т.н.). -->
+  <section id="features" class="container hp-section">
     <div class="section-title" data-aos>
-      <h2>Какво Могат <span class="gradient-text">Вашите</span> Карти?</h2>
-      <p>NFC технологията предлага безкрайни възможности за вашия бизнес и ежедневие.</p>
+      <h2>Какво <span class="gradient-text">Правим</span></h2>
+      <p>Изберете решение — всяко води към страница с повече снимки, примери и цени.</p>
     </div>
-    <div class="features-grid">
-      <div class="feature-card" data-aos>
-        <div class="feature-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+    <div class="hp-prods">
+      <article class="hp-prod" id="digital-cards" data-aos>
+        <a class="hp-prod-media" href="#pricing"><img src="assets/home/vizitki.webp" alt="NFC визитка с персонален дизайн и QR код" width="800" height="600" loading="lazy" decoding="async"></a>
+        <div class="hp-prod-body">
+          <h3>NFC визитки с Ваш дизайн</h3>
+          <p>PVC карта 85.6 × 54 мм с двустранен пълноцветен печат, NFC чип и QR код на гърба. Кодирането е безплатно, а с дизайна Ви помагаме.</p>
+          <p class="hp-prod-price">Карти без печат от <strong>0.80 €</strong></p>
+          <div class="hp-prod-links">
+            <a href="#contact" class="hp-btn" data-service="Дигитална NFC Визитка (Персонален Дизайн и Печат)">Поискай Оферта</a>
+            <a href="#pricing" class="hp-btn ghost">Цени</a>
+          </div>
         </div>
-        <h3>Дигитална Визитка</h3>
-        <p>Споделете контактите си (V-Card) само с едно докосване. Телефон, имейл и адрес се записват веднага.</p>
-      </div>
-      <div class="feature-card" data-aos>
-        <div class="feature-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+      </article>
+
+      <article class="hp-prod" id="digital-profiles-showcase" data-aos>
+        <a class="hp-prod-media" href="digital-cards.html"><img src="assets/home/profili.webp" alt="Дигитален профил на телефон, отворен с NFC визитка" width="800" height="600" loading="lazy" decoding="async"></a>
+        <div class="hp-prod-body">
+          <h3>Дигитални профили Pro Max</h3>
+          <p>Мобилната визитка, към която води картата: контактът се запазва с едно докосване, има линкове, портфолио и фирмен портал за целия екип. Променяте всичко сами.</p>
+          <p class="hp-prod-price"><strong>Без абонамент</strong></p>
+          <div class="hp-prod-links">
+            <a href="digital-cards.html" class="hp-btn">Повече Информация</a>
+            <a href="demo-dashboard.html" target="_blank" rel="noopener" class="hp-btn ghost">Демо Профил ↗</a>
+          </div>
         </div>
-        <h3>Сайтове и Социални Мрежи</h3>
-        <p>Изпратете клиентите си директно към вашия сайт, Instagram, LinkedIn или Facebook профил.</p>
-      </div>
-      <div class="feature-card" data-aos>
-        <div class="feature-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      </article>
+
+      <article class="hp-prod" id="business-signs" data-aos>
+        <a class="hp-prod-media" href="modeli-razmeri.html"><img src="assets/home/tabeli.webp" alt="NFC табела за Google отзиви на бюро" width="800" height="600" loading="lazy" decoding="async"></a>
+        <div class="hp-prod-body">
+          <h3>Табели за Google отзиви</h3>
+          <p>Клиентът допира телефона или сканира QR кода и пише отзив за секунди. Работи и за Instagram, Facebook и TikTok. Настолни стойки 10 × 15 см и A5.</p>
+          <p class="hp-prod-price">от <strong>8.00 €</strong> / готова табела</p>
+          <div class="hp-prod-links">
+            <a href="modeli-razmeri.html" class="hp-btn">Модели и Размери</a>
+            <a href="#contact" class="hp-btn ghost" data-service="Смарт NFC Табела за Отзиви и Социални Мрежи (Google, Instagram и др.)">Поискай Оферта</a>
+          </div>
         </div>
-        <h3>Автоматизация на Дома</h3>
-        <p>Настройте карти, които изпълняват сценарии в умния ви дом - пускане на музика, светлини или Wi-Fi.</p>
-      </div>
-      <div class="feature-card" data-aos>
-        <div class="feature-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+      </article>
+
+      <article class="hp-prod" id="airbnb" data-aos>
+        <a class="hp-prod-media is-logo" href="airbnb.html"><img src="assets/airbnb/airbnb-logo.svg" alt="NFC стойки и дигитален наръчник за гости на Airbnb" width="800" height="800" loading="lazy" decoding="async"></a>
+        <div class="hp-prod-body">
+          <h3>Airbnb стойка + дигитален наръчник</h3>
+          <p>Гостът допира телефона до стойката и отваря Вашия наръчник: Wi-Fi, настаняване, правила, препоръки и календар. Вие го променяте от панела.</p>
+          <p class="hp-prod-price"><strong>199 €</strong> всичко включено</p>
+          <div class="hp-prod-links">
+            <a href="airbnb.html" class="hp-btn">Повече Информация</a>
+            <a href="guide.html?g=demo" target="_blank" rel="noopener" class="hp-btn ghost">Примерен Наръчник ↗</a>
+          </div>
         </div>
-        <h3>Стартиране на Приложения</h3>
-        <p>Настройте картата да отваря специфично приложение или да извършва автоматизирани действия на телефона.</p>
-      </div>
-      <div class="feature-card" data-aos>
-        <div class="feature-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+      </article>
+
+      <article class="hp-prod" id="video-pokani" data-aos>
+        <a class="hp-prod-media" href="video-pokani.html"><img src="assets/home/video-pokani.svg" alt="Хартиена покана, която пуска видео на телефона" width="800" height="600" loading="lazy" decoding="async"></a>
+        <div class="hp-prod-body">
+          <h3>Видео покани</h3>
+          <p>Печатна покана с вграден NFC чип: гостът доближава телефона и видеото тръгва веднага. А снимката върху картона може да оживее през камерата.</p>
+          <p class="hp-prod-price"><strong>Без приложение</strong>, със статистика</p>
+          <div class="hp-prod-links">
+            <a href="video-pokani.html" class="hp-btn">Повече Информация</a>
+          </div>
         </div>
-        <h3>Плащания и Менюта</h3>
-        <p>Идеално решение за ресторанти (дигитални менюта) и бързи безконтактни връзки за плащане.</p>
-      </div>
-      <div class="feature-card" data-aos>
-        <div class="feature-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+      </article>
+
+      <article class="hp-prod" id="stickers" data-aos>
+        <a class="hp-prod-media" href="#pricing"><img src="assets/home/stikeri.webp" alt="Самозалепващи NFC стикери с NTAG215 чип" width="800" height="600" loading="lazy" decoding="async"></a>
+        <div class="hp-prod-body">
+          <h3>NFC стикери и тагове</h3>
+          <p>Самозалепващи стикери с NTAG215 чип и 3M лепило — за витрини, продукти, менюта и автоматизации. Могат да се презаписват.</p>
+          <p class="hp-prod-price">от <strong>0.40 €</strong> / стикер</p>
+          <div class="hp-prod-links">
+            <a href="#contact" class="hp-btn" data-service="Самозалепващи NFC Стикери / Тагове">Поискай Оферта</a>
+            <a href="#pricing" class="hp-btn ghost">Цени</a>
+          </div>
         </div>
-        <h3>Контрол на Достъп</h3>
-        <p>Използвайте картите за сигурност, вход за офиси или абонаментни системи за фитнес и клубове.</p>
-      </div>
-      <div class="feature-card" data-aos>
-        <div class="feature-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
-        </div>
-        <h3>Wi-Fi Споделяне</h3>
-        <p>Позволете на гостите си да се свържат с вашата мрежа само с едно докосване, без пароли.</p>
-      </div>
-      <div class="feature-card" data-aos>
-        <div class="feature-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-        </div>
-        <h3>Дигитални Медальони</h3>
-        <p>Умни тагове за домашни любимци с информация за собственика, видима веднага при сканиране.</p>
-      </div>
+      </article>
     </div>
   </section>
 
-  <section class="services" id="services">
-    <div class="container">
-      <div class="service-item">
-        <div class="service-img" data-aos>
-          <img src="assets/tap.webp" alt="Демонстрация на сканиране на NFC карта с телефон" width="1024" height="1024" loading="lazy" decoding="async">
-        </div>
-        <div class="service-info" data-aos>
-          <h3>Специализирано <span class="gradient-text">Кодиране</span></h3>
-          <p>Ние не просто продаваме карти, ние ги съживяваме. Можем да кодираме всичко - от прости линкове до криптирани данни за достъп. При нас получавате пълно съдействие при избора на правилния чип и функция.</p>
-          <ul style="margin-top: 1rem; color: var(--text-muted); list-style: none;">
-            <li>✓ Индивидуален подход към всеки клиент</li>
-            <li>✓ Гарантирано най-добри цени в България</li>
-            <li>✓ Бърза изработка и доставка</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="service-item" id="custom">
-        <div class="service-info" data-aos>
-          <h3>Печат по <span class="gradient-text">Ваш Дизайн</span></h3>
-          <p>Вашата карта трябва да изглежда толкова добре, колкото и работи. Предлагаме висококачествен печат на лога, имена, снимки или пълноцветни графики. Вашата визия, нашите карти.</p>
-          <a href="#contact" class="btn-primary" style="margin-top: 2rem;">Започни Проекта</a>
-        </div>
-        <div class="service-img" data-aos>
-          <img src="assets/Screenshot_20260401_192815_Samsung_Notes.webp" alt="Пример за висококачествен печат върху NFC карти по ваш дизайн" width="554" height="370" loading="lazy" decoding="async" style="border-radius: 12px; width: 100%; height: auto; object-fit: contain;">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Digital Business Cards Section -->
-  <section id="digital-cards" class="container" style="margin-bottom: 8rem;">
-    <div class="section-title" data-aos>
-      <h2>Дигитални <span class="gradient-text">Визитки</span></h2>
-      <p>Вашият бранд, вграден в елегантна карта от висококачествен материал. Произведени за да впечатляват.</p>
-    </div>
-
-    <div class="service-item" style="margin-bottom: 5rem;">
-      <div class="service-info" data-aos>
-        <h3>Материали и <span class="gradient-text">Изработка</span></h3>
-        <p>Предлагаме стандартен размер <strong>85.6 × 54 мм</strong> с двустранен пълноцветен UV печат върху висококачествен PVC. Всяка карта включва вграден NFC чип и QR код на гърба. Вие ни предоставяте брандинга или нашият екип ви съдейства безплатно.</p>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.5rem;">
-          <div style="display: flex; align-items: center; gap: 0.75rem; padding: 1rem; background: rgba(161, 232, 175, 0.05); border: 1px solid var(--glass-border); border-radius: 12px;">
-            <div style="font-size: 1.8rem; flex-shrink: 0;">💳</div>
-            <div>
-              <strong style="color: var(--primary); font-size: 0.9rem;">PVC Материал</strong>
-              <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Висококачествен и издръжлив</p>
-            </div>
-          </div>
-          <div style="display: flex; align-items: center; gap: 0.75rem; padding: 1rem; background: rgba(161, 232, 175, 0.05); border: 1px solid var(--glass-border); border-radius: 12px;">
-            <div style="font-size: 1.8rem; flex-shrink: 0;">📐</div>
-            <div>
-              <strong style="color: var(--primary); font-size: 0.9rem;">Стандартен Размер</strong>
-              <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">85.6 × 54 мм (кредитна карта)</p>
-            </div>
-          </div>
-          <div style="display: flex; align-items: center; gap: 0.75rem; padding: 1rem; background: rgba(161, 232, 175, 0.05); border: 1px solid var(--glass-border); border-radius: 12px;">
-            <div style="font-size: 1.8rem; flex-shrink: 0;">🖨️</div>
-            <div>
-              <strong style="color: var(--primary); font-size: 0.9rem;">Двустранен Печат</strong>
-              <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Пълноцветен UV печат</p>
-            </div>
-          </div>
-          <div style="display: flex; align-items: center; gap: 0.75rem; padding: 1rem; background: rgba(161, 232, 175, 0.05); border: 1px solid var(--glass-border); border-radius: 12px;">
-            <div style="font-size: 1.8rem; flex-shrink: 0;">⚡</div>
-            <div>
-              <strong style="color: var(--primary); font-size: 0.9rem;">NFC Чип Включен</strong>
-              <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Безплатно програмиране</p>
-            </div>
-          </div>
-          <div style="display: flex; align-items: center; gap: 0.75rem; padding: 1rem; background: rgba(161, 232, 175, 0.05); border: 1px solid var(--primary); border-radius: 12px; grid-column: span 2;">
-            <div style="font-size: 1.8rem; flex-shrink: 0;">🔲</div>
-            <div>
-              <strong style="color: var(--primary); font-size: 0.9rem;">QR Код на Гърба</strong>
-              <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">За устройства без NFC — пълна съвместимост</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <style>
-        .flip-showcase { perspective: 1600px; }
-        .flip-card {
-          width: 100%;
-          aspect-ratio: 901 / 571;
-          transform-style: preserve-3d;
-        }
-        .flip-card-inner {
-          position: relative;
-          width: 100%;
-          height: 100%;
-          transition: transform 1.15s cubic-bezier(0.65, 0, 0.35, 1);
-          transform-style: preserve-3d;
-        }
-        .flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
-        .flip-card-face {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          backface-visibility: hidden;
-          -webkit-backface-visibility: hidden;
-        }
-        .flip-card-face img {
-          width: 100%;
-          height: 100%;
-          object-fit: contain;
-          display: block;
-        }
-        .flip-card-back { transform: rotateY(180deg); }
-      </style>
-      <div class="service-img flip-showcase" data-aos style="display: flex; flex-direction: column; gap: 1.5rem;">
-        <div class="flip-card">
-          <div class="flip-card-inner">
-            <div class="flip-card-face flip-card-front">
-              <img src="assets/card_vizitka.png?v=2" alt="Лице на дигитална NFC визитка с персонален дизайн" width="901" height="571" loading="lazy" decoding="async">
-            </div>
-            <div class="flip-card-face flip-card-back">
-              <img src="assets/DEMO%20(1).png?v=2" alt="Дигитална NFC визитка — алтернативен персонален дизайн" width="901" height="571" loading="lazy" decoding="async">
-            </div>
-          </div>
-        </div>
-        <div class="flip-card">
-          <div class="flip-card-inner">
-            <div class="flip-card-face flip-card-front">
-              <img src="assets/card_vizitka_back.png" alt="Гръб на дигитална NFC визитка с QR код" width="901" height="571" loading="lazy" decoding="async">
-            </div>
-            <div class="flip-card-face flip-card-back">
-              <img src="assets/DEMO%20(2).png?v=2" alt="Дигитална NFC визитка — алтернативен дизайн на гърба" width="901" height="571" loading="lazy" decoding="async">
-            </div>
-          </div>
-        </div>
-      </div>
-      <script>
-        (function () {
-          var showcase = document.querySelector('.flip-showcase');
-          if (!showcase) return;
-          var cards = showcase.querySelectorAll('.flip-card');
-          if (!cards.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-          var timers = [];
-          var running = false;
-          function play() {
-            if (running) return;
-            running = true;
-            cards.forEach(function (card, i) {
-              var kickoff = setTimeout(function () {
-                card.classList.toggle('is-flipped');
-                var loop = setInterval(function () {
-                  card.classList.toggle('is-flipped');
-                }, 5200);
-                timers.push(loop);
-              }, 2400 + i * 2600);
-              timers.push(kickoff);
-            });
-          }
-          function stop() {
-            running = false;
-            timers.forEach(function (t) { clearTimeout(t); clearInterval(t); });
-            timers = [];
-          }
-          if ('IntersectionObserver' in window) {
-            var io = new IntersectionObserver(function (entries) {
-              entries.forEach(function (e) { e.isIntersecting ? play() : stop(); });
-            }, { threshold: 0.25 });
-            io.observe(showcase);
-          } else {
-            play();
-          }
-        })();
-      </script>
-    </div>
-
-    <!-- NFC Chip Capabilities — compact mini-pills integrated into Digital Cards -->
-    <div class="section-title" data-aos style="margin-top: 4rem;">
-      <h2>Вграден NFC Чип и <span class="gradient-text">Възможности</span></h2>
-      <p>В зависимост от Вашите бизнес нужди, чипът може да изпълнява различни функции при допир до смартфон.</p>
-    </div>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 3rem;" data-aos>
-      <!-- Mini pill 1 -->
-      <div class="nfc-mini-pill">
-        <svg class="nfc-pill-icon" width="20" height="20" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="p1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#00f2ff"/><stop offset="1" stop-color="#a1e8af"/></linearGradient></defs><circle cx="18" cy="12" r="5" stroke="url(#p1)" stroke-width="2" fill="none"/><path d="M6 30c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="url(#p1)" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-        <div>
-          <strong>Дигитален Профил</strong>
-          <p>Интерактивна визитка с контакти, снимка и линкове</p>
-        </div>
-      </div>
-      <!-- Mini pill 2 -->
-      <div class="nfc-mini-pill">
-        <svg class="nfc-pill-icon" width="20" height="20" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="p2" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#00f2ff"/><stop offset="1" stop-color="#a1e8af"/></linearGradient></defs><circle cx="18" cy="18" r="13" stroke="url(#p2)" stroke-width="2" fill="none"/><ellipse cx="18" cy="18" rx="5.5" ry="13" stroke="url(#p2)" stroke-width="1.5" fill="none"/><line x1="5" y1="18" x2="31" y2="18" stroke="url(#p2)" stroke-width="1.5" opacity="0.7"/></svg>
-        <div>
-          <strong>Уебсайт / Онлайн Магазин</strong>
-          <p>Директно пренасочване към сайта или портфолиото Ви</p>
-        </div>
-      </div>
-      <!-- Mini pill 3 -->
-      <div class="nfc-mini-pill">
-        <svg class="nfc-pill-icon" width="20" height="20" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="p3" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#00f2ff"/><stop offset="1" stop-color="#a1e8af"/></linearGradient></defs><rect x="9" y="5" width="18" height="26" rx="3" stroke="url(#p3)" stroke-width="2" fill="none"/><circle cx="18" cy="27" r="1.5" fill="url(#p3)"/><path d="M13 13 Q13 10 16 10 L20 10 Q23 10 23 13 L23 16 Q23 19 20 19 L17 19 L14 22 L14 19 Q11 19 11 16 Z" stroke="url(#p3)" stroke-width="1.5" fill="none"/></svg>
-        <div>
-          <strong>Директно Набиране</strong>
-          <p>Телефонът набира Вашия номер с едно докосване</p>
-        </div>
-      </div>
-      <!-- Mini pill 4 -->
-      <div class="nfc-mini-pill">
-        <svg class="nfc-pill-icon" width="20" height="20" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="p4" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#00f2ff"/><stop offset="1" stop-color="#a1e8af"/></linearGradient></defs><path d="M18 4C12.477 4 8 8.477 8 14c0 7.5 10 18 10 18S28 21.5 28 14c0-5.523-4.477-10-10-10z" stroke="url(#p4)" stroke-width="2" fill="none"/><circle cx="18" cy="14" r="3.5" fill="url(#p4)" opacity="0.8"/></svg>
-        <div>
-          <strong>Google Maps Навигация</strong>
-          <p>Клиентите намират офиса Ви с едно докосване</p>
-        </div>
-      </div>
-      <!-- Mini pill 5 -->
-      <div class="nfc-mini-pill">
-        <svg class="nfc-pill-icon" width="20" height="20" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="p5" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#00f2ff"/><stop offset="1" stop-color="#a1e8af"/></linearGradient></defs><path d="M5 14.5C8.5 9 12.9 6 18 6s9.5 3 13 8.5" stroke="url(#p5)" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.5"/><path d="M9 18.5C11.5 14.5 14.5 12 18 12s6.5 2.5 9 6.5" stroke="url(#p5)" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.75"/><path d="M13 22.5C14.8 20 16.3 19 18 19s3.2 1 5 3.5" stroke="url(#p5)" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="18" cy="27" r="2.5" fill="url(#p5)"/></svg>
-        <div>
-          <strong>Wi-Fi Свързване</strong>
-          <p>Телефонът се включва към фирмения интернет без парола</p>
-        </div>
-      </div>
-      <!-- Mini pill 6 -->
-      <div class="nfc-mini-pill">
-        <svg class="nfc-pill-icon" width="20" height="20" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="p6" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#00f2ff"/><stop offset="1" stop-color="#a1e8af"/></linearGradient></defs><path d="M18 4L21.5 13H31L23.5 18.5L26.5 28L18 22L9.5 28L12.5 18.5L5 13H14.5Z" stroke="url(#p6)" stroke-width="2" stroke-linejoin="round" fill="url(#p6)" fill-opacity="0.2"/></svg>
-        <div>
-          <strong>Google Review</strong>
-          <p>Изпраща клиента директно да остави ревю за бизнеса Ви</p>
-        </div>
-      </div>
-      <!-- Mini pill 7 -->
-      <div class="nfc-mini-pill">
-        <svg class="nfc-pill-icon" width="20" height="20" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="p7" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#00f2ff"/><stop offset="1" stop-color="#a1e8af"/></linearGradient></defs><circle cx="28" cy="8" r="4" stroke="url(#p7)" stroke-width="2" fill="none"/><circle cx="8" cy="18" r="4" stroke="url(#p7)" stroke-width="2" fill="none"/><circle cx="28" cy="28" r="4" stroke="url(#p7)" stroke-width="2" fill="none"/><line x1="12" y1="16" x2="24" y2="10" stroke="url(#p7)" stroke-width="1.5" opacity="0.8"/><line x1="12" y1="20" x2="24" y2="26" stroke="url(#p7)" stroke-width="1.5" opacity="0.8"/></svg>
-        <div>
-          <strong>Социални Мрежи</strong>
-          <p>LinkedIn, Facebook, YouTube и дигитални каталози с 1 клик</p>
-        </div>
-      </div>
-      <!-- Mini pill 8 -->
-      <div class="nfc-mini-pill">
-        <svg class="nfc-pill-icon" width="20" height="20" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="p8" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#00f2ff"/><stop offset="1" stop-color="#a1e8af"/></linearGradient></defs><rect x="4" y="4" width="12" height="12" rx="2" stroke="url(#p8)" stroke-width="2" fill="none"/><rect x="7" y="7" width="6" height="6" rx="1" fill="url(#p8)" opacity="0.6"/><rect x="20" y="4" width="12" height="12" rx="2" stroke="url(#p8)" stroke-width="2" fill="none"/><rect x="23" y="7" width="6" height="6" rx="1" fill="url(#p8)" opacity="0.6"/><rect x="4" y="20" width="12" height="12" rx="2" stroke="url(#p8)" stroke-width="2" fill="none"/><rect x="7" y="23" width="6" height="6" rx="1" fill="url(#p8)" opacity="0.6"/><rect x="20" y="20" width="4" height="4" rx="1" fill="url(#p8)" opacity="0.8"/><rect x="28" y="20" width="4" height="4" rx="1" fill="url(#p8)" opacity="0.5"/><rect x="20" y="28" width="4" height="4" rx="1" fill="url(#p8)" opacity="0.5"/><rect x="28" y="28" width="4" height="4" rx="1" fill="url(#p8)" opacity="0.8"/></svg>
-        <div>
-          <strong>QR Код (100% съвм.)</strong>
-          <p>За телефони без NFC — QR на гърба с идентично действие</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Visual Connection Timeline (NFC Card -> Scan -> Profile) -->
-    <div class="visual-connector" data-aos style="display: flex; align-items: center; justify-content: center; gap: 2rem; margin: 5rem 0 3rem 0; padding: 2rem; background: rgba(0, 242, 255, 0.02); border: 1px dashed var(--glass-border); border-radius: 24px; position: relative;">
-      
-      <!-- Physical Card Box -->
-      <div style="text-align: center; flex: 1;">
-        <div style="font-size: 2.2rem; margin-bottom: 0.5rem; filter: drop-shadow(0 0 10px rgba(0, 242, 255, 0.3));">💳</div>
-        <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text);">1. Физическа NFC Визитка</h4>
-        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">Висококачествена пластмасова карта с вграден чип и QR код.</p>
-      </div>
-
-      <!-- Arrow Connector -->
-      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; flex: 0.8; opacity: 0.85;">
-        <div style="font-size: 0.85rem; font-family: var(--font-mono); color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; animation: pulse-glow-btn 2s infinite;">Докосване или Скан</div>
-        <div style="display: flex; align-items: center; width: 100%; gap: 8px;">
-          <div style="height: 2px; background: linear-gradient(to right, var(--primary), var(--secondary)); flex-grow: 1; position: relative;">
-            <div style="position: absolute; right: -2px; top: -3px; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 6px solid var(--secondary);"></div>
-          </div>
-        </div>
-        <div style="font-size: 0.75rem; color: var(--text-muted);">Безконтактен трансфер</div>
-      </div>
-
-      <!-- Digital Profile Box -->
-      <div style="text-align: center; flex: 1;">
-        <div style="font-size: 2.2rem; margin-bottom: 0.5rem; filter: drop-shadow(0 0 10px rgba(161, 232, 175, 0.3));">📱</div>
-        <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text);">2. Дигитален Онлайн Профил</h4>
-        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">Мобилен мини-сайт със запазване на контактите и линкове.</p>
-      </div>
-
-    </div>
-
-    <!-- Subsection Title for Profiles -->
-    <div id="digital-profiles-showcase" class="section-title" data-aos style="margin-top: 5rem;">
-      <h3 style="font-size: 1.8rem; font-family: var(--font-heading); font-weight: 800; color: #fff; margin-bottom: 0.5rem;">Софтуерна Опция: <span class="gradient-text">Дигитални Профили Pro Max</span></h3>
-      <p>Превърнете физическата карта в мощен инструмент за интерактивно представяне и споделяне.</p>
-    </div>
-
+  <!-- Демото на визитката — едно видео вместо няколко екрана текст -->
+  <section id="demo" class="container hp-section">
     <div class="tour-block" data-aos>
-      <h3>Функции, които <span class="gradient-text">впечатляват</span></h3>
-      <p>Вижте за минута какво може визитката — от запазването на контакта до портфолиото, премиум фоновете и фирмения портал.</p>
+      <h2>Вижте визитката <span class="gradient-text">в действие</span></h2>
+      <p>За минута: от запазването на контакта до портфолиото, премиум фоновете и фирмения портал.</p>
       <div class="tour-frame">
         <iframe id="featuresTour" src="features-tour.html?embed=1" title="Какво може дигиталната визитка" loading="lazy"></iframe>
       </div>
       <div class="tour-actions">
-        <a href="demo-dashboard.html" target="_blank" class="btn-primary" style="box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);">Отвори Демо Профил 📱</a>
+        <a href="demo-dashboard.html" target="_blank" rel="noopener" class="btn-primary">Отвори Демо Профил 📱</a>
         <a href="digital-cards.html" class="btn-primary" style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: #fff;">Всички възможности →</a>
-        <a href="#contact" class="btn-primary" style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: #fff;">Запитване за Екип</a>
       </div>
     </div>
-    <style>
-      .tour-block { text-align: center; }
-      .tour-block > h3 { font-size: 2rem; margin-bottom: 0.6rem; }
-      .tour-block > p { color: var(--text-muted); max-width: 640px; margin: 0 auto 1.8rem; line-height: 1.6; }
-      .tour-frame {
-        width: 100%; max-width: 1100px; margin: 0 auto; aspect-ratio: 16 / 10;
-        border-radius: 22px; overflow: hidden; border: 1px solid var(--glass-border);
-        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 40px rgba(0, 242, 255, 0.08);
-        background: #070a12;
-      }
-      .tour-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
-      @media (max-width: 700px) { .tour-frame { aspect-ratio: 9 / 16; max-height: 86vh; max-width: calc(86vh * 9 / 16); border-radius: 18px; } }
-      .tour-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 2rem; }
-    </style>
     <script>
       // Видеото тръгва чак когато се вижда, и спира, като се скролне надолу
       (function () {
@@ -2485,267 +2323,134 @@ footer {
     </script>
   </section>
 
-
-  <section id="tech" class="container">
+  <!-- Как работи -->
+  <section id="kak-raboti" class="container hp-section">
     <div class="section-title" data-aos>
-      <h2>Върхова <span class="gradient-text">NFC Технология</span></h2>
-      <p>Ние предлагаме карти с най-високо качество и най-силен сигнал, гарантиращ 100% четимост.</p>
+      <h2>Как <span class="gradient-text">Работи</span></h2>
+      <p>От запитването до готовия продукт — без да се занимавате с технологията.</p>
     </div>
-    <div class="service-item">
-      <div class="service-info" data-aos>
-        <h3>Избор на Правилния <span class="gradient-text">Чип</span></h3>
-        <p>Разполагаме с двата най-популярни и надеждни чипа в индустрията, които работят безупречно с всички съвременни смартфони.</p>
-        <table class="specs-table">
-          <thead>
-            <tr>
-              <th>Чипсет</th>
-              <th>Памет</th>
-              <th>Най-подходящ за:</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>NTAG213</strong></td>
-              <td>144 Bytes</td>
-              <td>Стандартни визитки, линкове, социални профили. Най-бърз и икономичен.</td>
-            </tr>
-            <tr>
-              <td><strong>NTAG215</strong></td>
-              <td>504 Bytes</td>
-              <td>Детайлни контакти (vCard), Amiibo, комплексни автоматизации.</td>
-            </tr>
-            <tr>
-              <td><strong>NTAG216</strong></td>
-              <td>888 Bytes</td>
-              <td>Пълни бизнес профили, криптиран достъп, големи обеми от данни.</td>
-            </tr>
-          </tbody>
-        </table>
-        <div style="margin-top: 2rem;">
-          <p>📡 <strong>Максимален Сигнал:</strong> Нашите карти използват висококачествени медни антени с голям обхват, които гарантират моментално сканиране дори през калъф на телефона.</p>
-        </div>
+    <div class="hp-steps">
+      <div class="hp-step" data-aos>
+        <span class="hp-step-num">01</span>
+        <h3>Пишете ни</h3>
+        <p>Оставете запитване или се обадете. Ще Ви посъветваме кое решение е подходящо и колко ще струва.</p>
       </div>
-      <div class="service-img" data-aos>
-        <img src="assets/tech_signal.webp" alt="Сила на NFC сигнала - висококачествени медни антени с голям обхват" width="1024" height="1024" loading="lazy" decoding="async" style="box-shadow: 0 0 50px rgba(0, 242, 255, 0.3);">
+      <div class="hp-step" data-aos>
+        <span class="hp-step-num">02</span>
+        <h3>Изработваме и кодираме</h3>
+        <p>Правим дизайна заедно с Вас, отпечатваме и програмираме чипа и QR кода. Кодирането е безплатно.</p>
+      </div>
+      <div class="hp-step" data-aos>
+        <span class="hp-step-num">03</span>
+        <h3>Получавате готово</h3>
+        <p>Доставяме до офис или адрес. Профила или наръчника променяте сами от панела, когато пожелаете.</p>
       </div>
     </div>
-  </section>
-  <section id="basic-models" class="container" style="margin-bottom: 6rem;">
-    <div class="section-title" data-aos>
-      <h2>Базови <span class="gradient-text">Модели</span></h2>
-      <p>Предлагаме висококачествени карти, готови за кодиране и ползване. <strong style="color: var(--primary);">Възможен е и персонален печат срещу допълнително заплащане.</strong></p>
-    </div>
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; text-align: center;">
-      <div data-aos>
-        <img src="assets/black_plain.webp" alt="Класическа черна NFC карта без печат" width="1024" height="1024" loading="lazy" decoding="async" style="width: 100%; height: auto; border-radius: 12px; margin-bottom: 1rem;">
-        <h3>Класическо Черно</h3>
-      </div>
-      <div data-aos>
-        <img src="assets/white_plain.webp" alt="Чисто бяла NFC карта готова за кодиране" width="1024" height="1024" loading="lazy" decoding="async" style="width: 100%; height: auto; border-radius: 12px; margin-bottom: 1rem;">
-        <h3>Чисто Бяло</h3>
-      </div>
+    <div class="hp-facts" data-aos>
+      <span>🚚 Изработка и доставка до 14 работни дни</span>
+      <span>📦 Доставка ~2.50 € до офис или адрес</span>
+      <span>↩️ 14 дни право на връщане</span>
     </div>
   </section>
 
-  <section id="stickers" class="container" style="margin-bottom: 8rem;">
-    <div class="section-title" data-aos>
-      <h2>NFC <span class="gradient-text">Тагове и Стикери</span></h2>
-      <p>Компактни и гъвкави решения за всякакви повърхности. Идеални за маркетингови кампании и автоматизация.</p>
-    </div>
-    <div class="service-item">
-      <div class="service-img" data-aos>
-        <img src="assets/stickers.webp" alt="Висококачествени самозалепващи NFC стикери с NTAG215 чип" width="1024" height="1024" loading="lazy" decoding="async" style="border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.3);">
-      </div>
-      <div class="service-info" data-aos>
-        <h3>Самозалепващи <span class="gradient-text">NFC стикери</span></h3>
-        <p>Нашите стикери са оборудвани с мощния <strong>NTAG215</strong> чип, предлагащ 504 байта памет и пълна съвместимост с всички NFC устройства.</p>
-        <ul style="margin-top: 1rem; color: var(--text-muted); list-style: none;">
-          <li>✓ <strong>Работна честота:</strong> 13.56MHz</li>
-          <li>✓ <strong>Чип модел:</strong> NTAG215 (Rewritable)</li>
-          <li>✓ <strong>Памет:</strong> 504 Bytes</li>
-          <li>✓ <strong>Залепване:</strong> Висококачествена 3M основа</li>
-        </ul>
-        <a href="#contact" class="btn-primary" style="margin-top: 2rem;">Направи Запитване</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="business-signs" class="container" style="margin-bottom: 8rem;">
-    <div class="section-title" data-aos>
-      <h2>Смарт <span class="gradient-text">NFC Табели</span> за Бизнеса</h2>
-      <p>Двуканална технология (NFC + QR Код) за 100% четимост и професионално присъствие на вашия бранд.</p>
-    </div>
-    <div class="service-item">
-      <div class="service-info" data-aos>
-        <h3>Програмируеми <span class="gradient-text">PVC Знаци</span> за Отзиви</h3>
-        <p>Търговски NFC Програмируеми Карти и Табели за Отзиви Google - 13.56Mhz Самозалепващи се, 504+ Байта Памет, Висококачествен PVC, Устойчив на Температура, за Бизнес Промоция и Оптимизация на Google My Business, Безконтактен Маркетинг, Професионално Създаване на Бранд.</p>
-        <ul style="margin-top: 1rem; color: var(--text-muted); list-style: none;">
-          <li>✓ <strong>Dual-Channel:</strong> Комбинация от NFC чип и QR код за пълна съвместимост</li>
-          <li>✓ <strong>NTAG215 Чип:</strong> 504 Байта памет за всякакви линкове</li>
-          <li>✓ <strong>Материал:</strong> Устойчив PVC панел, напълно готов за бюро или каса</li>
-          <li>✓ <strong>Поддръжка:</strong> Google Reviews, Instagram, Facebook, TikTok</li>
-        </ul>
-        <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(161, 232, 175, 0.1); border-radius: 16px; border: 1px solid var(--primary); display: inline-block;">
-          <p style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); margin-bottom: 0.5rem; font-family: var(--font-mono);">Цена за бизнес пакет (1 бр.)</p>
-          <p style="font-size: 2rem; font-weight: 800; color: #fff;">8.00 € <span style="font-size: 1rem; color: var(--text-muted);">/ напълно готов</span></p>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.5rem;">Включва: Табела, Кодиране на NFC и Генерация на QR код.</p>
-        </div>
-      </div>
-      <div class="service-img" data-aos>
-        <img src="assets/business_sign.webp" alt="Смарт PVC табела за Google отзиви, Instagram и безконтактен маркетинг" width="1024" height="1024" loading="lazy" decoding="async" style="border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.4);">
-      </div>
-    </div>
-
-    <div class="service-item">
-      <div class="service-img" data-aos style="display: flex; flex-direction: column; gap: 1.5rem;">
-        <img src="assets/modeli.jpg" alt="Различни модели NFC табели за бизнес - настолни стойки 10x15 см и A5 формат 14.8x21 см с персонален дизайн" width="1100" height="614" loading="lazy" decoding="async" style="border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.4);">
-        <img src="assets/elkabel-1.png" alt="Примерен модел на двустранна смарт табела Елкабел" width="1100" height="614" loading="lazy" decoding="async" style="border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.4);">
-      </div>
-      <div class="service-info" data-aos>
-        <h3>Различни <span class="gradient-text">Модели и Размери</span></h3>
-        <p>Предлагаме табелите в различни формати и стойки според нуждите на вашия бизнес — от компактни настолни поставки до по-големи представителни табели. Всяка е с напълно <strong>персонализиран дизайн</strong> (вашето лого, продукти и цветове) и двуканална технология (NFC + QR код).</p>
-        <ul style="margin-top: 1rem; color: var(--text-muted); list-style: none;">
-          <li>✓ <strong>Компактен модел:</strong> 10 × 15 см (настолна стойка)</li>
-          <li>✓ <strong>Голям модел (A5):</strong> 14.8 × 21 см (представителна стойка)</li>
-          <li>✓ <strong>L-образна стойка:</strong> елегантна за щандове и каси</li>
-          <li>✓ <strong>Едностранни и двустранни</strong> варианти по избор</li>
-        </ul>
-        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;">
-          <a href="modeli-razmeri.html" class="btn-primary">Виж Всички Модели и Размери 📐</a>
-          <a href="#contact" class="btn-primary" style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: #fff;">Питай за Модел</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="service-item" id="airbnb">
-      <div class="service-info" data-aos>
-        <h3>NFC стойки за <span class="gradient-text">Airbnb</span> + Дигитален Наръчник</h3>
-        <p>Гостът допира телефона си до стойката в апартамента и отваря Вашия дигитален наръчник: Wi-Fi паролата с копиране с едно докосване, инструкции за настаняване, правила на дома, препоръки за ресторанти и забележителности, календар на заетостта и бърз контакт с Вас. По-малко въпроси по телефона, по-добри отзиви.</p>
-        <ul style="margin-top: 1rem; color: var(--text-muted); list-style: none;">
-          <li>✓ <strong>Персонална страница</strong> на nfcbulgaria.com с Вашите снимки и текстове</li>
-          <li>✓ <strong>Български и английски</strong> с превключване от госта</li>
-          <li>✓ <strong>Сами променяте информацията</strong> от Вашия панел — Wi-Fi, правила, снимки</li>
-          <li>✓ <strong>Отзиви от гостите</strong> идват директно при Вас</li>
-          <li>✓ <strong>Заетост от Airbnb</strong> — календарът се обновява сам</li>
-        </ul>
-        <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(161, 232, 175, 0.1); border-radius: 16px; border: 1px solid var(--primary); display: inline-block;">
-          <p style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); margin-bottom: 0.5rem; font-family: var(--font-mono);">Всичко включено</p>
-          <p style="font-size: 2rem; font-weight: 800; color: #fff;">199 € <span style="font-size: 1rem; color: var(--text-muted);">/ еднократно</span></p>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.5rem;">Включва: 1 NFC стойка с Ваш дизайн, персонален наръчник за гости на nfcbulgaria.com и панел за управление.</p>
-          <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--glass-border);">
-            <p style="font-size: 0.95rem; color: #fff; font-weight: 600;">На Ваш собствен домейн</p>
-            <p style="font-size: 1.3rem; font-weight: 800; color: #fff; margin-top: 0.25rem;">+50 € <span style="font-size: 0.9rem; font-weight: 400; color: var(--text-muted);">/ еднократно</span></p>
-            <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">и 40 € / година за поддръжка и плащане на домейна.</p>
-          </div>
-        </div>
-        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;">
-          <a href="airbnb.html" class="btn-primary">Повече Информация</a>
-          <a href="guide.html?g=demo" target="_blank" rel="noopener" class="btn-primary" style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: #fff;">Виж Примерен Наръчник 🏠</a>
-          <a href="airbnb.html#zayavka" class="btn-primary" style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: #fff;">Заявете Наръчник</a>
-        </div>
-      </div>
-      <div class="service-img" data-aos>
-        <a href="airbnb.html" style="display: block; max-width: 460px; margin: 0 auto;">
-          <img src="assets/airbnb/airbnb-logo.svg" alt="NFC стойки и дигитален наръчник за гости на Airbnb" width="800" height="800" loading="lazy" decoding="async" style="border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); width: 100%; height: auto;">
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="pricing" class="container" style="margin-bottom: 6rem;">
-    <div class="section-title" data-aos>
-      <h2>Прозрачни <span class="gradient-text">Цени за Карти</span></h2>
-      <p>Ние гарантираме най-добрите цени за висококачествени NFC решения в България. <strong style="color: var(--primary); text-decoration: underline;">Всички цени включват безплатно кодиране.</strong></p>
-      <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-muted);">* Цените са за карти без печат. Персонален печат се предлага срещу допълнително заплащане.</p>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
-      <div class="feature-card" style="text-align: center;" data-aos>
-        <h3 style="color: var(--primary);">100+ Броя</h3>
-        <p style="font-size: 2.5rem; font-weight: 800; margin: 1rem 0;">1.30 € <span style="font-size: 1rem; color: var(--text-muted);">/ карта</span></p>
-        <p>Минимално количество</p>
-      </div>
-      <div class="feature-card" style="text-align: center; border-color: var(--primary); transform: scale(1.05);" data-aos>
-        <div class="partner-badge" style="margin-bottom: 1rem;">Най-Популярно</div>
-        <h3 style="color: var(--primary);">500+ Броя</h3>
-        <p style="font-size: 2.5rem; font-weight: 800; margin: 1rem 0;">1.00 € <span style="font-size: 1rem; color: var(--text-muted);">/ карта</span></p>
-        <p>Идеално за големи екипи</p>
-      </div>
-      <div class="feature-card" style="text-align: center;" data-aos>
-        <h3 style="color: var(--primary);">1000+ Броя</h3>
-        <p style="font-size: 2.5rem; font-weight: 800; margin: 1rem 0;">0.80 € <span style="font-size: 1rem; color: var(--text-muted);">/ карта</span></p>
-        <p>Корпоративни решения</p>
-      </div>
-    </div>
-
-    <div class="section-title" data-aos style="margin-top: 6rem;">
-      <h2>Цени за <span class="gradient-text">NFC Стикери</span></h2>
-      <p>Бюджетно решение за мащабни проекти. <strong style="color: var(--primary); text-decoration: underline;">Всички цени включват безплатно кодиране</strong> на вашите линкове или файлове.</p>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-bottom: 4rem;">
-      <div class="feature-card" style="text-align: center;" data-aos>
-        <h3 style="color: var(--primary);">100+ Броя</h3>
-        <p style="font-size: 2.5rem; font-weight: 800; margin: 1rem 0;">0.80 € <span style="font-size: 1rem; color: var(--text-muted);">/ стикер</span></p>
-        <p>Старт пакет</p>
-      </div>
-      <div class="feature-card" style="text-align: center; border-color: var(--primary);" data-aos>
-        <h3 style="color: var(--primary);">500+ Броя</h3>
-        <p style="font-size: 2.5rem; font-weight: 800; margin: 1rem 0;">0.60 € <span style="font-size: 1rem; color: var(--text-muted);">/ стикер</span></p>
-        <p>Оптимална цена</p>
-      </div>
-      <div class="feature-card" style="text-align: center;" data-aos>
-        <h3 style="color: var(--primary);">1000+ Броя</h3>
-        <p style="font-size: 2.5rem; font-weight: 800; margin: 1rem 0;">0.40 € <span style="font-size: 1rem; color: var(--text-muted);">/ стикер</span></p>
-        <p>Максимална икономия</p>
-      </div>
-    </div>
-
-    <div class="policy-grid" style="margin-top: 4rem;">
-      <div class="feature-card" data-aos style="display: flex; align-items: center; gap: 1.5rem; text-align: left;">
-        <div class="feature-icon" style="margin-bottom: 0;">🚚</div>
-        <div>
-          <h3 style="font-size: 1.1rem; margin-bottom: 0.2rem;">Доставка и Изработка</h3>
-          <p style="font-size: 0.9rem;">Доставка до офис или адрес (~2.50 €). Срокът за доставка и изработка варира според заетостта ни (максимум до 14 работни дни в зависимост от количеството на поръчката).</p>
-        </div>
-      </div>
-      <div class="feature-card" data-aos style="display: flex; align-items: center; gap: 1.5rem; text-align: left;">
-        <div class="feature-icon" style="margin-bottom: 0;">📦</div>
-        <div>
-          <h3 style="font-size: 1.1rem; margin-bottom: 0.2rem;">14 Дни Връщане</h3>
-          <p style="font-size: 0.9rem;">Гарантирано право на отказ и връщане в 14-дневен срок.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="reviews" class="container" style="margin-bottom: 6rem;">
+  <section id="reviews" class="container hp-section">
     <div class="section-title" data-aos>
       <h2>Какво Казват <span class="gradient-text">Клиентите</span> Ни</h2>
       <p>Оценка 5.0 ★ на база реални отзиви от бизнеси и професионалисти в България.</p>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+    <div class="hp-reviews">
       <div class="feature-card" data-aos>
-        <div style="color: var(--primary); font-size: 1.2rem; margin-bottom: 0.5rem;">★★★★★</div>
-        <p style="font-style: italic;">„Изключително удобна визитка. Дизайнът е страхотен и работи безотказно на всеки телефон."</p>
-        <p style="margin-top: 1rem; font-weight: 700; color: var(--primary);">Димитър Иванов</p>
+        <div class="hp-stars">★★★★★</div>
+        <p class="hp-quote">„Изключително удобна визитка. Дизайнът е страхотен и работи безотказно на всеки телефон."</p>
+        <p class="hp-author">Димитър Иванов</p>
       </div>
       <div class="feature-card" data-aos>
-        <div style="color: var(--primary); font-size: 1.2rem; margin-bottom: 0.5rem;">★★★★★</div>
-        <p style="font-style: italic;">„С табелата успяхме да увеличим Google отзивите си тройно само за месец. Много добра инвестиция!"</p>
-        <p style="margin-top: 1rem; font-weight: 700; color: var(--primary);">Мария Георгиева</p>
+        <div class="hp-stars">★★★★★</div>
+        <p class="hp-quote">„С табелата успяхме да увеличим Google отзивите си тройно само за месец. Много добра инвестиция!"</p>
+        <p class="hp-author">Мария Георгиева</p>
       </div>
       <div class="feature-card" data-aos>
-        <div style="color: var(--primary); font-size: 1.2rem; margin-bottom: 0.5rem;">★★★★★</div>
-        <p style="font-style: italic;">„Използвам ги за автоматизация на дома. Стикерите са с отлично качество и силен сигнал."</p>
-        <p style="margin-top: 1rem; font-weight: 700; color: var(--primary);">Петър Стоянов</p>
+        <div class="hp-stars">★★★★★</div>
+        <p class="hp-quote">„Използвам ги за автоматизация на дома. Стикерите са с отлично качество и силен сигнал."</p>
+        <p class="hp-author">Петър Стоянов</p>
       </div>
     </div>
+  </section>
+
+  <section id="pricing" class="container hp-section">
+    <div class="section-title" data-aos>
+      <h2><span class="gradient-text">Цени</span></h2>
+      <p>Всички цени включват <strong style="color: var(--primary);">безплатно кодиране</strong>. За по-големи количества и печат по Ваш дизайн — пишете ни за оферта.</p>
+    </div>
+    <div class="hp-prices">
+      <div class="hp-price" id="basic-models" data-aos>
+        <h3>NFC карти</h3>
+        <p class="hp-price-sub">Черни или бели, без печат. Печат по Ваш дизайн — срещу доплащане.</p>
+        <ul>
+          <li><span>100+ броя</span><strong>1.30 € <small>/ карта</small></strong></li>
+          <li class="is-best"><span>500+ броя <em>Най-популярно</em></span><strong>1.00 € <small>/ карта</small></strong></li>
+          <li><span>1000+ броя</span><strong>0.80 € <small>/ карта</small></strong></li>
+        </ul>
+      </div>
+      <div class="hp-price" data-aos>
+        <h3>NFC стикери</h3>
+        <p class="hp-price-sub">NTAG215, самозалепващи, презаписваеми.</p>
+        <ul>
+          <li><span>100+ броя</span><strong>0.80 € <small>/ стикер</small></strong></li>
+          <li><span>500+ броя</span><strong>0.60 € <small>/ стикер</small></strong></li>
+          <li><span>1000+ броя</span><strong>0.40 € <small>/ стикер</small></strong></li>
+        </ul>
+      </div>
+      <div class="hp-price" data-aos>
+        <h3>Табели и наръчници</h3>
+        <p class="hp-price-sub">Готови за ползване, с Ваш дизайн.</p>
+        <ul>
+          <li><span>Табела за отзиви</span><strong>8.00 € <small>/ бр.</small></strong></li>
+          <li><span>Airbnb стойка + наръчник</span><strong>199 €</strong></li>
+          <li><span>Видео покани</span><strong><a href="video-pokani.html">по оферта →</a></strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="vaprosi" class="container hp-section">
+    <div class="section-title" data-aos>
+      <h2>Често Задавани <span class="gradient-text">Въпроси</span></h2>
+    </div>
+    <div class="hp-faq" data-aos>
+      <details>
+        <summary>Работи ли с всеки телефон?</summary>
+        <p>Почти всички съвременни смартфони — iPhone и Android — четат NFC. За телефони без NFC на гърба на всяка карта и табела има QR код, който прави същото.</p>
+      </details>
+      <details>
+        <summary>Мога ли да променя информацията след това?</summary>
+        <p>Да. Когато картата води към дигитален профил или наръчник, променяте всичко от панела си — картата остава същата.</p>
+      </details>
+      <details>
+        <summary>Нямам дизайн. Помагате ли?</summary>
+        <p>Да. Изпращате ни логото и текстовете, а нашият екип Ви съдейства с дизайна безплатно.</p>
+      </details>
+      <details>
+        <summary>Какъв чип използвате?</summary>
+        <p>NTAG213, NTAG215 или NTAG216 — според това колко информация трябва да носи картата. Ние избираме подходящия, а медната антена гарантира бързо четене дори през калъф.</p>
+      </details>
+      <details>
+        <summary>Колко време отнема и колко струва доставката?</summary>
+        <p>Изработката и доставката са до 14 работни дни според количеството. Доставката до офис или адрес е около 2.50 €.</p>
+      </details>
+      <details>
+        <summary>Мога ли да върна поръчката?</summary>
+        <p>Да, имате 14 дни право на отказ и връщане.</p>
+      </details>
+    </div>
+    <p class="hp-faq-more"><a href="faq.html">Всички въпроси и отговори →</a></p>
   </section>
 
 
   <section id="contact" class="container">
     <div class="section-title" data-aos>
       <h2>Готови ли сте да се <span class="gradient-text">Свържете</span>?</h2>
-      <p>Оставете запитване и ние ще се свържем с вас с оферта, която не можете да откажете.</p>
+      <p>Оставете запитване и ще се свържем с Вас с оферта.</p>
     </div>
     <div class="contact-container" data-aos>
       <div style="text-align: center; margin-bottom: 2rem; padding: 1.5rem; background: rgba(161, 232, 175, 0.05); border: 1px dashed var(--primary); border-radius: 20px;">
@@ -2791,14 +2496,6 @@ footer {
     </div>
   </section>
 
-  <section class="container" id="davidax" style="margin-bottom: 4rem;">
-    <div class="trust-bar" data-aos>
-      <div class="partner-badge">Мощно Партньорство</div>
-      <h2>Софтуерни Решения с <a href="https://davidax.org" target="_blank" style="color: inherit; text-decoration: underline; text-decoration-color: #00f2ff;">DavidaX.org</a></h2>
-      <p>Заедно с експертите от DavidaX, изграждаме комплексни системи за абонаменти, управление на достъп и специализиран софтуер, интегриран с вашите NFC карти.</p>
-      <p style="font-size: 1rem; margin-top: 1rem;">Автоматизирайте вашия бизнес с нашите умни решения.</p>
-    </div>
-  </section>
 
   <footer>
     <div class="container">
@@ -2812,6 +2509,7 @@ footer {
         <a href="terms.html" style="color: var(--primary); text-decoration: none; margin-right: 1.5rem; transition: color 0.3s ease;">Общи Условия</a>
         <a href="privacy.html" style="color: var(--primary); text-decoration: none; transition: color 0.3s ease;">Политика за Поверителност</a>
       </p>
+      <p class="footer-partner">Софтуерни решения и автоматизация с <a href="https://davidax.org" target="_blank" rel="noopener">DavidaX.org</a> — системи за абонаменти, достъп и специализиран софтуер с NFC.</p>
       <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.6;">&copy; 2026 NFC Bulgaria. Всички права запазени. Партньор на DavidaX.org</p>
     </div>
   </footer>
@@ -2830,9 +2528,18 @@ footer {
     </div>
   </div>
 
+  <script>
+    // Бутоните „Поискай оферта“ при продуктите избират услугата във формата
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-service]');
+      if (!a) return;
+      var sel = document.getElementById('service');
+      if (sel) sel.value = a.getAttribute('data-service');
+    });
+  </script>
   <script src="index.js?v=20260824"></script>
   <!-- Превод BG / EN / RO -->
-  <script src="i18n-data.js?v=20260916"></script>
+  <script src="i18n-data.js?v=20261212"></script>
   <script src="i18n.js?v=20260824"></script>
 </body>
 </html>
